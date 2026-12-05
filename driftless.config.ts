@@ -18,8 +18,8 @@ const config: DriftlessConfig = {
     docsTitle: 'Driftless',
     website: 'https://github.com/MitchStares/driftless',
     cta: { label: 'GitHub', href: 'https://github.com/MitchStares/driftless' },
-    // The Margin lockup from the brand guidelines: the mark in the accent, the wordmark in the text colour.
-    logo: { light: '/brand/lockup-light.svg', dark: '/brand/lockup-dark.svg', width: 108, height: 24 },
+    // The Margin mark in the accent, then the site name as the wordmark in Geist 600 (brand guidelines).
+    logo: { mark: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg' }, width: 20, height: 22 },
     home: 'introduction',
     landing: true,
     copyright: 'Driftless contributors',

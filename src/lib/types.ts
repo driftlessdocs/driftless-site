@@ -105,8 +105,12 @@ export interface DriftlessConfig {
     website?: string;
     /** Primary button in the header. Leave out to hide it. */
     cta?: { label: string; href: string };
-    /** Logos in public/brand. Leave out to show the site name as text. */
-    logo?: { light: string; dark: string; width?: number; height?: number };
+    /** Logo in public/brand: a full logo image, or a mark shown before the site name. Leave out to show the site name as text. */
+    logo?:
+      /** A full logo image for each theme, such as a lockup with the name drawn in. */
+      | { light: string; dark: string; width?: number; height?: number }
+      /** A mark (icon) for each theme, shown before site.name as text in the site font. */
+      | { mark: { light: string; dark: string }; width?: number; height?: number };
     /** Slug of the first docs page. "/" redirects here, unless `landing` is on. */
     home: string;
     /**

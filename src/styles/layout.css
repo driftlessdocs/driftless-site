@@ -7,7 +7,9 @@
 .header-end { justify-content: flex-end; }
 .logo { margin-left: -12px; border-radius: 4px; }
 .logo, .nav-logo { display: flex; align-items: center; min-height: 32px; padding: 0 12px; }
-.logo-text { font-weight: 650; font-size: 17px; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+.logo-text { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+.logo-lockup { display: inline-flex; align-items: center; gap: 8px; }
+.logo-mark { flex: none; }
 .site-banner { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 8px 12px; font-size: 14px; color: var(--text-2); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); }
 .icon-btn.menu-btn { display: none; }
 .version-btn { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; color: var(--text-2); font-size: 13px; font-weight: 500; border-radius: var(--radius-sm); }

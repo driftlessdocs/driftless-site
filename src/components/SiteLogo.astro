@@ -1,13 +1,21 @@
 ---
-// The site logo from driftless.config.ts, or the site name as text when no logo is set.
+// The site logo from driftless.config.ts: a full logo image, a mark before the site name, or the site name as text.
 import { site } from '../lib/nav';
 const logo = site.logo;
+const mark = logo && 'mark' in logo ? logo : null;
+const full = logo && !('mark' in logo) ? logo : null;
 ---
-{logo ? (
+{full && (
   <>
-    <img class="logo-light" src={logo.light} alt={site.name} width={logo.width ?? 120} height={logo.height ?? 32} />
-    <img class="logo-dark" src={logo.dark} alt={site.name} width={logo.width ?? 120} height={logo.height ?? 32} />
+    <img class="logo-light" src={full.light} alt={site.name} width={full.width ?? 120} height={full.height ?? 32} />
+    <img class="logo-dark" src={full.dark} alt={site.name} width={full.width ?? 120} height={full.height ?? 32} />
   </>
-) : (
-  <span class="logo-text">{site.name}</span>
 )}
+{mark && (
+  <span class="logo-lockup">
+    <img class="logo-mark logo-light" src={mark.mark.light} alt="" width={mark.width ?? 20} height={mark.height ?? 22} />
+    <img class="logo-mark logo-dark" src={mark.mark.dark} alt="" width={mark.width ?? 20} height={mark.height ?? 22} />
+    <span class="logo-text">{site.name}</span>
+  </span>
+)}
+{!logo && <span class="logo-text">{site.name}</span>}
