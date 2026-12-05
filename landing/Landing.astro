@@ -32,9 +32,9 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
   <main id="content">
     <section class="hero">
       <div class="wrap hero-copy">
-        <a class="announce" href="/agents"><span class="announce-tag">New</span>Point your coding agent at driftlessdocs.dev <span aria-hidden="true">→</span></a>
+        <a class="announce" href="/agents"><span class="announce-tag">New</span><span class="long">Point your coding agent at driftlessdocs.dev</span><span class="short">Set up with your agent</span> <span aria-hidden="true">→</span></a>
         <h1>Your code changes.<br />Your docs change with it.</h1>
-        <p class="l-lead">Driftless is an open-source docs site with agent skills. Your coding agent updates pages, diagrams and screenshots from each pull request. You review and merge.</p>
+        <p class="l-lead"><span class="long">Driftless is an open-source docs site with agent skills. Your coding agent updates pages, diagrams and screenshots from each pull request. You review and merge.</span><span class="short">Your coding agent updates your docs from each pull request. You review and merge.</span></p>
         <div class="actions">
           <a class="btn btn-dark btn-lg" href="#setup">Get started <span aria-hidden="true">→</span></a>
           <a class="btn btn-soft btn-lg" href={docsHomeHref}>Read the docs</a>
@@ -85,7 +85,7 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
       <div class="feature-head">
         <p class="l-eyebrow">One feature, documented</p>
         <h2 id="feature-title">Ship a feature. Your agent writes the docs.</h2>
-        <p>Each docs page lists the code it describes. Add sign-in with Google, and your agent writes the new section, recaptures the screenshot and updates the diagram. You review it like any pull request.</p>
+        <p><span class="long">Each docs page lists the code it describes. Add sign-in with Google, and your agent writes the new section, recaptures the screenshot and updates the diagram. You review it like any pull request.</span><span class="short">Add sign-in with Google. Your agent writes the new section and updates the screenshot and diagram.</span></p>
       </div>
       <div class="fd">
         <div class="fd-card">
@@ -547,6 +547,43 @@ codex plugin add driftless@driftless</code></pre></div>
     .cta-inner { padding: 32px 24px; }
     .tl { grid-template-columns: 1fr; }
     .fd-media { grid-template-columns: 1fr; }
+  }
+  .short { display: none; }
+  @media (max-width: 640px) {
+    .long { display: none; }
+    .short { display: inline; }
+    .wrap { padding-inline: 20px; }
+    .hero { padding-top: 28px; }
+    .hero-copy { gap: 16px; }
+    .announce { font-size: 13px; min-height: 30px; }
+    h1 { font-size: 36px; line-height: 1.06; letter-spacing: -0.035em; }
+    .l-lead { font-size: 16px; line-height: 1.5; max-width: 22em; }
+    .actions { width: 100%; }
+    .hero .actions .btn { flex: 1; justify-content: center; min-height: 46px; padding: 0 16px; font-size: 15px; }
+    .product { margin-top: 28px; padding-bottom: 56px; }
+    .window { margin-right: -20px; border-right: 0; border-radius: 14px 0 0 14px; }
+    #panel-site, #panel-clips { overflow: hidden; }
+    #panel-site img, #panel-clips video { width: 175%; max-width: none; }
+    h2 { font-size: 27px; line-height: 1.15; }
+    .feature, .setup, .how, .examples { padding-block: 0 64px; }
+    .feature { gap: 24px; }
+    .feature-head p:not(.l-eyebrow) { font-size: 15.5px; }
+    .fd-code { font-size: 12px; line-height: 23px; }
+    .fd-code span { padding: 0 12px; }
+    .fd-doc { padding: 16px; font-size: 14.5px; }
+    .fd-title { font-size: 19px; }
+    .fd-media { grid-template-columns: 1fr 1fr; }
+    .how { gap: 24px; }
+    .tl { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 12px; scrollbar-width: none; }
+    .tl > li { flex: 0 0 78%; scroll-snap-align: start; }
+    .rows { gap: 56px; padding-bottom: 64px; }
+    .row { gap: 24px; }
+    .row-copy h2 { font-size: 25px; }
+    .row-copy p:not(.l-eyebrow) { font-size: 15.5px; }
+    .system { padding-block: 64px; }
+    h2 br { display: none; }
+    .l-cards { margin-top: 28px; }
+    .cta { padding-bottom: 64px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .l-card, .btn { transition: none; }
