@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "exclude": ["dist", "examples/*/dist"],
   "compilerOptions": {
     "paths": { "@site/*": ["./*"], "@driftless/*": ["./src/*"] }
   }
