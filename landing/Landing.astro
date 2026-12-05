@@ -15,7 +15,7 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
   <header class="top">
     <nav class="wrap nav" aria-label="Main">
       <a class="brand" href="/">
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 15c2.5 0 3-6 6-6s3.5 6 6 6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path></svg>
+        <svg class="mark" width="20" height="22" viewBox="0 0 24 26" aria-hidden="true"><path d="M0 0H3V26H0Z M6 0H11C19 0 24 5.6 24 13C24 20.4 19 26 11 26H6V20H11C15.5 20 18 17.2 18 13C18 8.8 15.5 6 11 6H6Z" fill="var(--primary)" fill-rule="evenodd"></path></svg>
         Driftless
       </a>
       <div class="nav-links">
@@ -282,7 +282,7 @@ codex plugin add driftless@driftless</code></pre></div>
     <div class="wrap foot-grid">
       <div class="foot-brand">
         <a class="brand" href="/">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 15c2.5 0 3-6 6-6s3.5 6 6 6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path></svg>
+          <svg class="mark" width="17" height="18" viewBox="0 0 24 26" aria-hidden="true"><path d="M0 0H3V26H0Z M6 0H11C19 0 24 5.6 24 13C24 20.4 19 26 11 26H6V20H11C15.5 20 18 17.2 18 13C18 8.8 15.5 6 11 6H6Z" fill="var(--primary)" fill-rule="evenodd"></path></svg>
           Driftless
         </a>
         <p>Docs that stay in step with your code. Started as the docs system for Flight Path.</p>
@@ -350,7 +350,9 @@ codex plugin add driftless@driftless</code></pre></div>
 
   .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
   .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; color: var(--text); }
+  .brand .mark { flex: none; }
+  .foot-brand .brand { gap: 7px; font-size: 16px; }
   .nav-links { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
   .nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text-2); }
   .nav-links a:not(.btn):hover { color: var(--text); }

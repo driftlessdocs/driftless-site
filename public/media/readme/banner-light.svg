@@ -11,11 +11,8 @@
     <text x="896" y="315">docs site</text><text x="1096" y="315">drift check</text>
   </g>
   <text x="1096" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#0F766E">needs review</text>
-  <g transform="translate(80 92)">
-    <rect x="1.5" y="1.5" width="53" height="53" rx="12" fill="none" stroke="#16181D" stroke-width="3"/>
-    <path d="M14 36c6 0 7-14 14-14s8 14 14 14" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round"/>
-  </g>
-  <text x="156" y="138" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.5" fill="#16181D">Driftless</text>
+  <path transform="translate(82 92) scale(2.1538)" d="M0 0H3V26H0Z M6 0H11C19 0 24 5.6 24 13C24 20.4 19 26 11 26H6V20H11C15.5 20 18 17.2 18 13C18 8.8 15.5 6 11 6H6Z" fill="#0F766E" fill-rule="evenodd"/>
+  <text x="156" y="137" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.5" fill="#16181D">Driftless</text>
   <text x="80" y="232" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.2" fill="#16181D">Your code changes.</text>
   <rect x="80" y="252" width="216" height="54" fill="#0F766E"/>
   <text x="90" y="292" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.2" fill="#FFFFFF">Your docs</text>
