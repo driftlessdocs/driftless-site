@@ -3,6 +3,7 @@
 // Colours and fonts come from the theme tokens, so it follows light and dark mode.
 import LandingLayout from '@driftless/layouts/LandingLayout.astro';
 import Diagram from '@driftless/components/mdx/Diagram.astro';
+import ThemeToggle from '@driftless/components/ThemeToggle.astro';
 import { docsHomeHref } from '@driftless/lib/nav';
 
 const repo = 'https://github.com/MitchStares/driftless';
@@ -23,6 +24,7 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
         <a class="hide-sm" href="#examples">Examples</a>
         <a class="hide-sm" href={repo}>GitHub</a>
         <a class="btn btn-soft hide-sm" href={repo}>Star on GitHub</a>
+        <ThemeToggle />
         <a class="btn btn-dark" href="#setup">Get started</a>
       </div>
     </nav>
