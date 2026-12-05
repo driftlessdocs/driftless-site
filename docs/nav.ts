@@ -1,4 +1,4 @@
-// driftlessdocs.dev structure. Each slug is a file in docs/pages.
+// driftlessdocs.com structure. Each slug is a file in docs/pages.
 import type { NavTab } from '../src/lib/types';
 
 export const tabs: NavTab[] = [

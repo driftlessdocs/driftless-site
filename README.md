@@ -1,6 +1,6 @@
 # driftless-site
 
-The source of [driftlessdocs.dev](https://driftlessdocs.dev): the Driftless website and guide.
+The source of [driftlessdocs.com](https://driftlessdocs.com): the Driftless website and guide.
 
 This repo was created from the [Driftless template](https://github.com/MitchStares/driftless), the same way you create a docs repo for your own product. To use Driftless, start from the template, not from this repo.
 
@@ -25,9 +25,9 @@ The product that these docs describe is the framework repo, `MitchStares/driftle
 
 ## Deploy
 
-Cloudflare Pages: build command `npm run build`, output folder `dist`. Set `SITE_URL` to `https://driftlessdocs.dev`.
+Cloudflare Workers, from `wrangler.jsonc`: build command `npm run build`, deploy command `npx wrangler deploy`. Set the build variable `SITE_URL` to `https://driftlessdocs.com`.
 
-The example is a second Pages project from the same repo: build command `npm run example:build`, output folder `examples/open-webui/dist`.
+The example can be a second Worker from the same repo: build command `npm run example:build`, deploy command `npx wrangler deploy --assets ./examples/open-webui/dist --name <worker-name>`.
 
 ## Licence
 

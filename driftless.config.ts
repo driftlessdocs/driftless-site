@@ -1,4 +1,4 @@
-// driftlessdocs.dev: the Driftless website and docs, built with Driftless.
+// driftlessdocs.com: the Driftless website and docs, built with Driftless.
 // Created from the MitchStares/driftless template, like any Driftless docs repo.
 import type { DriftlessConfig } from './src/lib/types';
 

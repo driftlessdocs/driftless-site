@@ -1,5 +1,5 @@
 ---
-// The driftlessdocs.dev landing page. site.landing in driftless.config.ts serves it at "/".
+// The driftlessdocs.com landing page. site.landing in driftless.config.ts serves it at "/".
 // Colours and fonts come from the theme tokens, so it follows light and dark mode.
 import LandingLayout from '@driftless/layouts/LandingLayout.astro';
 import Diagram from '@driftless/components/mdx/Diagram.astro';
@@ -9,7 +9,7 @@ import { docsHomeHref } from '@driftless/lib/nav';
 const repo = 'https://github.com/MitchStares/driftless';
 // The Open WebUI example lives in this repo. Link it to its own host once it is deployed.
 const example = 'https://github.com/MitchStares/driftless-site/tree/main/examples/open-webui';
-const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev/agents.md';
+const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.com/agents.md';
 ---
 <LandingLayout description="Open-source docs that stay in step with your code. Your coding agent updates pages, diagrams and screenshots from each pull request.">
   <header class="top">
@@ -32,7 +32,7 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
   <main id="content">
     <section class="hero">
       <div class="wrap hero-copy">
-        <a class="announce" href="/agents"><span class="announce-tag">New</span><span class="long">Point your coding agent at driftlessdocs.dev</span><span class="short">Set up with your agent</span> <span aria-hidden="true">→</span></a>
+        <a class="announce" href="/agents"><span class="announce-tag">New</span><span class="long">Point your coding agent at driftlessdocs.com</span><span class="short">Set up with your agent</span> <span aria-hidden="true">→</span></a>
         <h1>Your code changes.<br />Your docs change with it.</h1>
         <p class="l-lead"><span class="long">Driftless is an open-source docs site with agent skills. Your coding agent updates pages, diagrams and screenshots from each pull request. You review and merge.</span><span class="short">Your coding agent updates your docs from each pull request. You review and merge.</span></p>
         <div class="actions">
@@ -142,7 +142,7 @@ codex plugin add driftless@driftless</code></pre></div>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
         <span class="copy-label">Copy a setup prompt for your agent</span>
       </button>
-      <p class="fine">It asks your agent to follow <a href="/agents">driftlessdocs.dev/agents</a>, a page written for coding agents.</p>
+      <p class="fine">It asks your agent to follow <a href="/agents">driftlessdocs.com/agents</a>, a page written for coding agents.</p>
     </section>
 
     <section class="wrap how" id="how" aria-labelledby="how-title">
