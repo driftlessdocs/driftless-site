@@ -1,0 +1,48 @@
+{
+  "$comment": "The product files behind each page. sources are paths in product.repo at product.ref. Run npm run check:sources after a change.",
+  "pages": {
+    "introduction": {
+      "type": "concept",
+      "sources": [],
+      "visuals": [
+        "diagram: docs-loop",
+        "cards"
+      ]
+    },
+    "get-started/quickstart": {
+      "type": "how-to",
+      "sources": [],
+      "visuals": []
+    },
+    "concepts/example": {
+      "type": "concept",
+      "sources": [],
+      "visuals": []
+    },
+    "guides/example": {
+      "type": "how-to",
+      "sources": [],
+      "visuals": []
+    },
+    "reference/example": {
+      "type": "reference",
+      "sources": [],
+      "visuals": []
+    },
+    "changelog": {
+      "type": "reference",
+      "sources": [],
+      "visuals": []
+    },
+    "api/overview": {
+      "type": "reference",
+      "sources": [],
+      "visuals": []
+    },
+    "api/items/get": {
+      "type": "reference",
+      "sources": [],
+      "visuals": []
+    }
+  }
+}

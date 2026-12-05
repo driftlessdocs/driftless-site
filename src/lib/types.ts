@@ -1,0 +1,161 @@
+// Types for driftless.config.ts and docs/nav.ts. Framework code: you do not need to edit this file.
+
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+export interface NavPage {
+  title: string;
+  /** Path of the page. The content file is docs/pages/<slug>.mdx. */
+  slug: string;
+  description: string;
+  /** A Lucide icon name: https://lucide.dev/icons */
+  icon?: string;
+  /** A logo in public/logos/<logo>.svg, for integration pages. */
+  logo?: string;
+  method?: HttpMethod;
+}
+export interface NavSection {
+  title: string;
+  icon?: string;
+  items: NavPage[];
+}
+export type NavItem = NavPage | NavSection;
+export interface NavGroup {
+  title?: string;
+  items: NavItem[];
+}
+export interface NavTab {
+  id: string;
+  title: string;
+  icon: string;
+  groups: NavGroup[];
+  /**
+   * An internal tab shows in `npm run dev` only. Production builds leave it out, with its pages,
+   * search entries and llms.txt lines. Set DRIFTLESS_INTERNAL=1 to include it in a build.
+   * Use it for pages that only the docs team needs, such as how to write and maintain the docs.
+   */
+  internal?: boolean;
+}
+
+export interface AskSample {
+  question: string;
+  answer: string[];
+  sources: { title: string; href: string }[];
+}
+
+export interface CaptureView {
+  /** Output name. Files are public/product/<name>-<theme>.webp. */
+  name: string;
+  /** Path on the app, added to appUrl. */
+  path: string;
+  /** Capture only this element instead of the whole viewport. */
+  selector?: string;
+  /** Steps to run after the page loads and before the capture. `page` is a Playwright page. */
+  prepare?: (page: any) => Promise<void>;
+}
+
+export interface CaptureClip {
+  /** Output name. Files are public/product/<name>-<theme>.webm (and .gif with --gif). */
+  name: string;
+  path: string;
+  /** The steps to record. Keep a clip under 10 seconds. */
+  steps: (page: any) => Promise<void>;
+}
+
+/** A self-hosted font file in public/, for theme.fonts. */
+export interface FontFile {
+  family: string;
+  /** Path under public/, for example "/fonts/Inter-Variable.woff2". */
+  src: string;
+  /** CSS font-weight value or range. Defaults to "100 900". */
+  weight?: string;
+  style?: 'normal' | 'italic';
+}
+
+/** A colour for each theme, as hex or any CSS colour. */
+export interface ThemeColour {
+  light: string;
+  dark: string;
+}
+
+export interface DriftlessConfig {
+  /**
+   * Fonts and colours. Leave it out for the neutral default: system fonts and the default accent.
+   * Nothing here makes a reader's browser call another host. Font files are served from your site.
+   */
+  theme?: {
+    /**
+     * "system" (default): each reader's own platform fonts. Nothing to download.
+     * "geist": Geist and Geist Mono, copied from the geist package and served from your site (about 140 KB).
+     * An object: your own font stacks, with optional self-hosted files in public/.
+     */
+    fonts?: 'system' | 'geist' | { sans: string; mono?: string; files?: FontFile[] };
+    /** Primary and accent colour. Hover, selection and border shades are mixed from it. */
+    accent?: ThemeColour;
+    /** Accent colour in diagrams (--d-accent). Defaults to the drawio-design skin accent. */
+    diagramAccent?: ThemeColour;
+    /** Page background. Panels and code blocks are mixed from it. Defaults to white and near-black. */
+    background?: ThemeColour;
+  };
+  site: {
+    /** Product name, used in the footer and the Ask panel. */
+    name: string;
+    /** Browser title suffix and llms.txt heading. */
+    docsTitle: string;
+    /** Product website, linked in the footer. Leave empty to hide the link. */
+    website?: string;
+    /** Primary button in the header. Leave out to hide it. */
+    cta?: { label: string; href: string };
+    /** Logos in public/brand. Leave out to show the site name as text. */
+    logo?: { light: string; dark: string; width?: number; height?: number };
+    /** Slug of the first docs page. "/" redirects here, unless `landing` is on. */
+    home: string;
+    /**
+     * Show a landing page at "/". The site folder must have landing/Landing.astro.
+     * Build it with src/layouts/LandingLayout.astro. The docs still start at `home`.
+     */
+    landing?: boolean;
+    /** Footer copyright holder. Defaults to site.name. */
+    copyright?: string;
+    /** Banner text shown at the top of every page, for example "Unofficial docs". */
+    banner?: string;
+  };
+  /** Version switcher entries. One entry hides nothing; it shows the current version. */
+  versions: { id: string; label: string; note?: string; current?: boolean }[];
+  ask: {
+    /** POST endpoint that answers questions. Leave empty for preview mode (samples and search matches). */
+    endpoint?: string;
+    samples: AskSample[];
+  };
+  /** The product that these docs describe. Used by the drift checks and the agent skills. */
+  product: {
+    /** GitHub "owner/name" of the product repo. */
+    repo: string;
+    /** Local checkout of the product repo. Override with PRODUCT_REPO. */
+    path: string;
+    /** Git ref that the docs follow, for example "origin/main" or a release tag. Override with PRODUCT_REF. */
+    ref: string;
+  };
+  /** GitHub "owner/name" of this docs repo, for the drift issue. */
+  docsRepo: string;
+  capture: {
+    /** URL of a running copy of the product. Override with APP_URL. */
+    appUrl: string;
+    viewport: { width: number; height: number };
+    themes: ('light' | 'dark')[];
+    /** Runs once in Node before capture, for example to sign in. Its result is passed to `init` as `data`. Must be JSON-serialisable. */
+    setup?: (ctx: { appUrl: string }) => Promise<unknown>;
+    /**
+     * Runs in the page before each load. Use it to set the app's theme, demo mode or session.
+     * It is sent to the browser as source text, so it cannot use variables from the config file.
+     */
+    init?: (theme: 'light' | 'dark', data: any) => void;
+    views: CaptureView[];
+    clips: CaptureClip[];
+  };
+  diagrams: {
+    /** Light-mode hex colour in a .drawio file → CSS custom property in src/styles/tokens.css. */
+    palette: Record<string, string>;
+    /** Stop the export on a colour outside the palette. When false, the colour is kept as drawn. */
+    strict: boolean;
+  };
+}
