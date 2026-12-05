@@ -24,7 +24,6 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
         <a class="hide-sm" href="#examples">Examples</a>
         <a class="hide-sm" href={repo}>GitHub</a>
         <a class="btn btn-soft hide-sm" href={repo}>Star on GitHub</a>
-        <ThemeToggle />
         <a class="btn btn-dark" href="#setup">Get started</a>
       </div>
     </nav>
@@ -292,7 +291,7 @@ codex plugin add driftless@driftless</code></pre></div>
       <div><h3>Keep it current</h3><a href="/linked-prs">Linked pull requests</a><a href="/drift">Drift checks</a><a href="/diagrams">Diagrams</a><a href="/screenshots">Screenshots and clips</a></div>
       <div><h3>Project</h3><a href={repo}>GitHub</a><a href={example}>Example site</a><a href={`${repo}/blob/main/PRIVACY.md`}>Privacy</a><a href={`${repo}/blob/main/LICENSE`}>MIT licence</a></div>
     </div>
-    <p class="wrap foot-legal">© Driftless contributors. Built with Driftless.</p>
+    <div class="wrap foot-legal"><span>© Driftless contributors. Built with Driftless.</span><span class="foot-theme">Theme <ThemeToggle /></span></div>
   </footer>
 </LandingLayout>
 
@@ -524,7 +523,8 @@ codex plugin add driftless@driftless</code></pre></div>
   .foot-grid a:not(.brand) { color: var(--text-2); }
   .foot-grid a:not(.brand):hover { color: var(--text); }
   .foot-brand p { margin: 0; max-width: 22em; color: var(--text-2); line-height: 1.55; }
-  .foot-legal { margin: 48px auto 0; color: var(--text-3); font-size: 13.5px; }
+  .foot-legal { margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: var(--text-3); font-size: 13.5px; }
+  .foot-theme { display: inline-flex; align-items: center; gap: 4px; padding: 2px 2px 2px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); }
 
   @media (max-width: 860px) {
     .fd { grid-template-columns: 1fr; gap: 16px; }
