@@ -10,3 +10,4 @@ examples/*/dist
 examples/*/public/fonts
 examples/*/.astro
 __pycache__
+.wrangler/

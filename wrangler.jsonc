@@ -1,0 +1,10 @@
+// Cloudflare Workers config. It serves the static build in dist/; no Worker code runs.
+// Workers Builds: build command "npm run build", deploy command "npx wrangler deploy".
+{
+  "name": "driftless-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
