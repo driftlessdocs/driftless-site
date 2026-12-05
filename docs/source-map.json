@@ -1,47 +1,124 @@
 {
-  "$comment": "The product files behind each page. sources are paths in product.repo at product.ref. Run npm run check:sources after a change.",
+  "$comment": "The Driftless files behind each page. product.repo is MitchStares/driftless, so these docs are drift-checked against the framework repo.",
   "pages": {
     "introduction": {
       "type": "concept",
-      "sources": [],
+      "sources": [
+        "README.md",
+        "plugin/skills"
+      ],
       "visuals": [
-        "diagram: docs-loop",
-        "cards"
+        "diagram: docs-loop"
       ]
     },
-    "get-started/quickstart": {
+    "agents": {
       "type": "how-to",
-      "sources": [],
+      "sources": [
+        "AGENTS.md",
+        "plugin/skills/driftless-init/SKILL.md",
+        "README.md"
+      ],
       "visuals": []
     },
-    "concepts/example": {
+    "setup": {
+      "type": "how-to",
+      "sources": [
+        "driftless.config.ts",
+        "src/lib/types.ts",
+        "src/lib/theme.ts",
+        "astro.config.mjs"
+      ],
+      "visuals": []
+    },
+    "skills": {
+      "type": "how-to",
+      "sources": [
+        "plugin/skills",
+        ".claude-plugin/marketplace.json",
+        ".agents/plugins/marketplace.json",
+        "plugin/.codex-plugin/plugin.json",
+        "AGENTS.md"
+      ],
+      "visuals": []
+    },
+    "deploy": {
+      "type": "how-to",
+      "sources": [
+        "Dockerfile",
+        "nginx.conf",
+        ".github/workflows/ci.yml",
+        "PRIVACY.md"
+      ],
+      "visuals": [
+        "diagram: docs-hosting"
+      ]
+    },
+    "write-a-page": {
+      "type": "how-to",
+      "sources": [
+        "STYLE-GUIDE.md",
+        "src/content.config.ts",
+        "src/lib/nav.ts"
+      ],
+      "visuals": []
+    },
+    "components": {
+      "type": "reference",
+      "sources": [
+        "src/components/mdx"
+      ],
+      "visuals": []
+    },
+    "diagrams": {
+      "type": "how-to",
+      "sources": [
+        "scripts/build-diagrams.mjs",
+        "src/components/mdx/Diagram.astro",
+        "plugin/skills/docs-diagram/SKILL.md"
+      ],
+      "visuals": [
+        "diagram: docs-loop"
+      ]
+    },
+    "screenshots": {
+      "type": "how-to",
+      "sources": [
+        "scripts/capture.mjs",
+        "src/components/mdx/Screenshot.astro",
+        "src/components/mdx/Clip.astro",
+        "plugin/skills/docs-capture/SKILL.md"
+      ],
+      "visuals": []
+    },
+    "linked-prs": {
       "type": "concept",
-      "sources": [],
-      "visuals": []
+      "sources": [
+        "plugin/skills/docs-update/SKILL.md",
+        "templates/github/docs-impact.yml"
+      ],
+      "visuals": [
+        "diagram: linked-prs"
+      ]
     },
-    "guides/example": {
+    "drift": {
+      "type": "concept",
+      "sources": [
+        "scripts/check-drift.mjs",
+        "scripts/check-source-map.mjs",
+        ".github/workflows/drift.yml"
+      ],
+      "visuals": [
+        "diagram: docs-loop"
+      ]
+    },
+    "ask": {
       "type": "how-to",
-      "sources": [],
-      "visuals": []
-    },
-    "reference/example": {
-      "type": "reference",
-      "sources": [],
-      "visuals": []
-    },
-    "changelog": {
-      "type": "reference",
-      "sources": [],
-      "visuals": []
-    },
-    "api/overview": {
-      "type": "reference",
-      "sources": [],
-      "visuals": []
-    },
-    "api/items/get": {
-      "type": "reference",
-      "sources": [],
+      "sources": [
+        "src/components/AskPanel.astro",
+        "src/pages/search.json.ts",
+        "src/pages/llms.txt.ts",
+        "src/pages/llms-full.txt.ts"
+      ],
       "visuals": []
     }
   }

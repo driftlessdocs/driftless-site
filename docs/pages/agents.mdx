@@ -1,0 +1,63 @@
+---
+title: For coding agents
+description: The repo, the commands and the setup steps, for an agent that sets up Driftless for a user.
+---
+
+This page is for a coding agent that a user asked to set up Driftless. Follow the steps in order. Ask the user only for what you cannot find.
+
+| Item | Value |
+|---|---|
+| Template repo | `MitchStares/driftless` on GitHub |
+| Licence | MIT |
+| Needs | Node.js 24 or later, git. The `gh` CLI for step 1. |
+| Agent instructions | `AGENTS.md` at the repo root |
+| Skills | `plugin/skills/<name>/SKILL.md` |
+
+## 1. Create the docs repo
+
+Create a new repo from the template. This gives a clean copy with no history.
+
+```bash
+gh repo create my-docs --template MitchStares/driftless --private --clone
+cd my-docs
+npm install
+```
+
+Without `gh`, clone the repo, delete `.git` and run `git init`.
+
+## 2. Install the skills
+
+| Agent | Command |
+|---|---|
+| Claude Code | `/plugin marketplace add MitchStares/driftless`, then `/plugin install driftless@driftless` |
+| Codex | `codex plugin marketplace add MitchStares/driftless`, then `codex plugin add driftless@driftless` |
+| Other agents | Read `AGENTS.md`. It names the skill file for each task. |
+
+## 3. Find the user's product
+
+Find these facts before you run the setup skill. Ask the user only for the ones you cannot find.
+
+- The product repo: its GitHub `owner/name` and a local checkout path.
+- The branch or tag that the docs follow, for example `origin/main`.
+- The agent that the user works with.
+- Where the docs will be hosted: a static host, or a container behind a sign-in.
+- If the product has a UI that can run locally with demo data, for screenshots.
+
+## 4. Run driftless-init
+
+Run the `driftless-init` skill in the new docs repo. It reads the product code, sets `driftless.config.ts`, proposes the page structure in `docs/nav.ts`, and drafts the first pages. Show the user the proposed structure before you write pages.
+
+## 5. Check and hand over
+
+```bash
+npm run build
+npm run check:sources
+```
+
+Then tell the user how to keep the docs current: run `docs-update` on each product pull request. To list affected pages on each pull request automatically, copy `templates/github/docs-impact.yml` into the product repo. Refer to [Linked pull requests](/linked-prs).
+
+## Rules
+
+- Do not add telemetry, analytics or calls to other hosts. Refer to `PRIVACY.md`.
+- Keep the user's brand in `theme` in `driftless.config.ts`. The defaults are neutral.
+- Edit diagrams in place. Do not regenerate a `.drawio` file over manual edits.

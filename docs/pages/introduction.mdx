@@ -1,30 +1,36 @@
 ---
 title: Introduction
-description: Replace this line with one sentence that says what your product does and who it is for.
+description: What Driftless is, and how it keeps docs in step with code.
 ---
 
-<Callout type="tip" title="This is a template page">
-Replace the text on this page with your own. Keep the shape: what the product does, who it is for, and where to start. The [Driftless guide](https://driftlessdocs.dev/introduction) explains how.
-</Callout>
-
-Say what the product does in two or three short sentences. Name the reader and the job the product does for them.
+Driftless is an open-source docs site with agent skills. Your coding agent writes pages from your code and updates them from each pull request. It also keeps draw.io diagrams, screenshots and clips current. You review every change.
 
 <CardGroup>
-  <Card title="Quickstart" href="/get-started/quickstart" icon="rocket">Get the product running and see a first result.</Card>
-  <Card title="API reference" href="/api/overview" icon="braces">Call the product from your own code.</Card>
+  <Card title="Set up your site" href="/setup" icon="settings">Clone the starter, name the site and connect your product repo.</Card>
+  <Card title="Install the skills" href="/skills" icon="sparkles">Add the skills to Claude Code, Codex or another agent.</Card>
 </CardGroup>
 
 ## How it works
 
-Give the reader one picture of the product. A diagram is often the fastest way. This one shows how Driftless keeps these docs current.
+Each docs page lists the product files it describes, and the commit it was checked against. When a pull request changes those files, a check lists the pages to review. Your agent drafts a linked docs pull request. A weekly check finds anything that slipped through.
 
 <Diagram name="docs-loop" alt="A product pull request goes to the docs-update skill, which opens a docs pull request. The docs pull request builds the docs site. Each week a drift check compares written pages with the product code and opens an issue for pages to review." caption="How Driftless keeps docs current" />
 
-## What you can do
+## What you get
 
-List the main areas of the product. Link each one to its first page.
-
-| Area | What it does |
+| Part | What it does |
 |---|---|
-| First area | One line about the job it does. |
-| Second area | One line about the job it does. |
+| Static site | Astro and MDX, with search, light and dark themes, versions and an API reference. |
+| Source map | Links each page to the product files it describes. |
+| Drift checks | Lists pages that a change can make out of date, on each pull request and each week. |
+| Diagrams | Editable draw.io files that the agent updates in place. |
+| Screenshots and clips | Captured by a script from seeded demo data, in light and dark. |
+| Agent skills | `driftless-init`, `docs-update`, `docs-diagram` and `docs-capture`. |
+
+Driftless has no telemetry and no hosted service. The site is static files on any host.
+
+## Limits
+
+The drift check compares file paths. A changed file means that a page can be out of date. It does not prove that the page is wrong. A person or an agent still reads the page and the change.
+
+These docs are built with Driftless, and they describe this repo. The same drift checks keep them current.

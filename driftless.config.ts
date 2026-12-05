@@ -1,30 +1,31 @@
-// Driftless settings. This is the one file to edit when you set up a new docs site.
-// The page structure is in docs/nav.ts. Page content is in docs/pages.
+// driftlessdocs.dev: the Driftless website and docs, built with Driftless.
+// Created from the MitchStares/driftless template, like any Driftless docs repo.
 import type { DriftlessConfig } from './src/lib/types';
 
+const petrol = { light: '#0f766e', dark: '#5ec4b6' };
+
 const config: DriftlessConfig = {
-  // Fonts and colours. Leave this out for system fonts and the default accent: readers download nothing.
-  // theme: {
-  //   fonts: 'system', // or 'geist' to serve Geist from your site, or { sans, mono, files } for your own
-  //   accent: { light: '#b45309', dark: '#f5a524' },
-  //   diagramAccent: { light: '#b45309', dark: '#f5a524' },
-  // },
+  // The Driftless brand: Geist, a petrol accent and a paper background.
+  theme: {
+    fonts: 'geist',
+    accent: petrol,
+    diagramAccent: petrol,
+    background: { light: '#f6f7ee', dark: '#161e28' },
+  },
 
   site: {
-    // Change these to your product. They show in the header, footer and browser title.
     name: 'Driftless',
-    docsTitle: 'Driftless Docs',
+    docsTitle: 'Driftless',
     website: 'https://github.com/MitchStares/driftless',
     cta: { label: 'GitHub', href: 'https://github.com/MitchStares/driftless' },
-    // logo: { light: '/brand/logo-light.svg', dark: '/brand/logo-dark.svg', width: 120, height: 32 },
     home: 'introduction',
+    landing: true,
     copyright: 'Driftless contributors',
   },
 
-  versions: [{ id: 'latest', label: 'Latest', current: true }],
+  versions: [{ id: 'latest', label: 'v0.1', current: true }],
 
   ask: {
-    // endpoint: 'https://your-worker.example.com/ask',
     samples: [
       {
         question: 'How do I add a page?',
@@ -32,34 +33,28 @@ const config: DriftlessConfig = {
           'Add an entry to docs/nav.ts.',
           'Then create docs/pages/<slug>.mdx. Until the file exists, the page shows "Not written yet".',
         ],
-        sources: [{ title: 'Write a page', href: 'https://driftlessdocs.dev/write-a-page' }],
+        sources: [{ title: 'Write a page', href: '/write-a-page' }],
       },
     ],
   },
 
+  // These docs describe Driftless itself, so the product repo is this repo.
   product: {
-    repo: 'your-org/your-app',
-    path: '../your-app',
+    repo: 'MitchStares/driftless',
+    path: '../driftless',
     ref: 'origin/main',
   },
-  docsRepo: 'your-org/your-docs',
+  docsRepo: 'MitchStares/driftless',
 
   capture: {
-    appUrl: 'http://127.0.0.1:3000',
+    appUrl: 'http://127.0.0.1:4322',
     viewport: { width: 1280, height: 800 },
     themes: ['light', 'dark'],
-    // init: (theme) => localStorage.setItem('theme', theme),
-    views: [
-      // { name: 'home', path: '/' },
-      // { name: 'settings', path: '/settings', selector: 'main' },
-    ],
-    clips: [
-      // { name: 'create-item', path: '/', steps: async (page) => { await page.getByRole('button', { name: 'New' }).click(); } },
-    ],
+    views: [],
+    clips: [],
   },
 
   diagrams: {
-    // The drawio-design default skin. Change these if you use your own diagram profile.
     palette: {
       '#f5f5f5': 'var(--d-paper)',
       '#ececec': 'var(--d-paper-2)',
