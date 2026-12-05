@@ -217,7 +217,7 @@ codex plugin add driftless@driftless</code></pre></div>
 
     <section class="system">
       <div class="wrap">
-        <h2 class="center">A system that keeps docs accurate,<br />not one that only writes them</h2>
+        <h2 class="center">A system that keeps docs accurate, <br />not one that only writes them</h2>
         <div class="l-cards">
           <a class="l-card" href="/drift">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"></path><path d="M14 4v6h6M8 14h8M8 17h5"></path></svg>
@@ -267,7 +267,7 @@ codex plugin add driftless@driftless</code></pre></div>
     <section class="cta">
       <div class="wrap cta-inner">
         <div>
-          <h2>Accurate docs.<br />Owned by you.</h2>
+          <h2>Accurate docs. <br />Owned by you.</h2>
           <p>Open source under MIT. Your repo, your agent, your host.</p>
         </div>
         <div class="actions">
@@ -486,7 +486,7 @@ codex plugin add driftless@driftless</code></pre></div>
   .art-diagram { background: var(--d-paper); }
   .art-diagram :global(figure) { margin: 0; }
   .art-media { padding: 0; overflow: hidden; }
-  .art-media video { display: block; width: 100%; height: auto; background: #000; }
+  .art-media video { display: block; width: 100%; height: auto; background: var(--surface-3); }
   .art-media figcaption { padding: 12px 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
 
   .system { padding-block: 112px; border-block: 1px solid var(--border); background: var(--paper); }
@@ -582,6 +582,41 @@ codex plugin add driftless@driftless</code></pre></div>
     .row-copy p:not(.l-eyebrow) { font-size: 15.5px; }
     .system { padding-block: 64px; }
     h2 br { display: none; }
+    /* Visuals: contained, height-capped cards that crop to what matters. */
+    #panel-site, #panel-clips { max-height: 248px; }
+    .panel-pad { padding: 14px; gap: 12px; }
+    .panel-diagram { max-height: 260px; overflow: hidden; }
+    .fd { gap: 12px; }
+    .fd-code .fd-ctx { display: none; }
+    .fd-code { padding: 4px 0 8px; }
+    .fd-doc > p:not(.fd-title) { display: none; }
+    .fd-doc { gap: 10px; padding: 14px 16px; }
+    .fd-new { padding: 10px 12px; }
+    .fd-new p:last-child { font-size: 13.5px; line-height: 1.5; }
+    .fd-media { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fd-media p { padding: 7px 10px; font-size: 12px; }
+    .fd-foot > span:first-child { display: none; }
+    .fd-foot { justify-content: flex-start; padding: 10px 16px; }
+    .row-copy { gap: 10px; }
+    .row-copy p:not(.l-eyebrow) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .art { padding: 14px; border-radius: 16px; max-height: 210px; overflow: hidden; }
+    .art-media { padding: 0; }
+    .art-media video { max-height: 190px; object-fit: cover; object-position: center 45%; }
+    .art-media figcaption { display: none; }
+    .l-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .l-card { padding: 14px; gap: 6px; border-radius: 14px; }
+    .l-card h3 { margin-top: 2px; font-size: 14.5px; line-height: 1.3; }
+    .l-card p { font-size: 13px; line-height: 1.45; }
+    .ex img, .ex-placeholder { aspect-ratio: 16 / 8; height: auto; object-fit: cover; object-position: top left; }
+    .ex-body { padding: 14px 16px 16px; font-size: 14px; }
+    .ex-title strong { font-size: 17px; }
+    .examples { gap: 24px; }
+    .pair { gap: 14px; }
+    .foot { padding-block: 40px 24px; }
+    .foot-grid { gap: 24px 16px; }
+    .foot-brand p { display: none; }
+    .foot-grid > div { gap: 8px; }
+    .foot-legal { margin-top: 28px; }
     .l-cards { margin-top: 28px; }
     .cta { padding-bottom: 64px; }
   }
