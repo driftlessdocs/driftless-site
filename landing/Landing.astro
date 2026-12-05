@@ -40,24 +40,6 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
         </div>
       </div>
 
-      <svg class="signature" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="sig-lines">
-          <path d="M-20 164 H80"></path>
-          <path d="M192 164 H250 C300 164 300 124 340 124"></path>
-          <path d="M500 124 H560"></path>
-          <path d="M688 124 H760 C820 124 830 80 900 80 H1050"></path>
-          <path d="M1210 80 H1240"></path>
-          <path d="M1344 80 H1460"></path>
-          <path d="M420 152 V420"></path>
-          <path d="M1130 108 V420"></path>
-        </g>
-        <g class="sig-chip"><rect x="80" y="150" width="112" height="28" rx="14"></rect><text x="136" y="168">product PR</text></g>
-        <g class="sig-node"><rect x="340" y="96" width="160" height="56" rx="10"></rect><text x="420" y="129">docs-update</text></g>
-        <g class="sig-chip sig-review"><rect x="560" y="110" width="128" height="28" rx="14"></rect><text x="624" y="128">needs review</text></g>
-        <g class="sig-node"><rect x="1050" y="52" width="160" height="56" rx="10"></rect><text x="1130" y="85">docs site</text></g>
-        <g class="sig-chip sig-ok"><rect x="1240" y="66" width="104" height="28" rx="14"></rect><text x="1292" y="84">verified</text></g>
-      </svg>
-
       <div class="wrap product">
         <div class="l-tabs" role="tablist" aria-label="What Driftless keeps current">
           <button type="button" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true" class="l-tab is-active">Docs site</button>
@@ -98,6 +80,49 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev
       </div>
     </section>
 
+    <section class="wrap feature" aria-labelledby="feature-title">
+      <div class="feature-head">
+        <p class="l-eyebrow">One feature, documented</p>
+        <h2 id="feature-title">Ship a feature. Your agent writes the docs.</h2>
+        <p>Each docs page lists the code it describes. Add sign-in with Google, and your agent writes the new section, recaptures the screenshot and updates the diagram. You review it like any pull request.</p>
+      </div>
+      <div class="fd">
+        <div class="fd-card">
+          <p class="fd-bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M6 8.5v4a3 3 0 0 0 3 3h6.5"></path></svg>Your app · PR #142 · Add sign-in with Google</p>
+          <pre class="fd-code"><span class="fd-file">src/auth.ts</span>
+<span class="fd-ctx">  providers: [</span>
+<span class="fd-ctx">    email(),</span>
+<span class="fd-add">+   google(&#123; clientId: env.GOOGLE_ID &#125;),</span>
+<span class="fd-ctx">  ],</span>
+<span class="fd-file">src/pages/SignIn.tsx</span>
+<span class="fd-ctx">  &lt;EmailForm /&gt;</span>
+<span class="fd-add">+ &lt;SignInButton provider="google" /&gt;</span>
+<span class="fd-add">+ &lt;AdminToggle setting="googleSignIn" /&gt;</span></pre>
+        </div>
+        <div class="fd-link" aria-hidden="true">
+          <svg viewBox="0 0 120 200" preserveAspectRatio="none"><path d="M0 60 C60 60 60 100 120 100"></path><path d="M0 150 C60 150 60 108 120 108"></path></svg>
+          <span>source map</span>
+        </div>
+        <div class="fd-card">
+          <p class="fd-bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"></path><path d="M14 4v6h6"></path></svg>Your docs · Sign in<span class="fd-meta">docs PR #57</span></p>
+          <div class="fd-doc">
+            <p class="fd-title">Sign in</p>
+            <p>Enter your email. We send you a link that signs you in.</p>
+            <div class="fd-new">
+              <span class="fd-tag">new section</span>
+              <p class="fd-h">Sign in with Google</p>
+              <p>Select <strong>Continue with Google</strong>, then choose your account. An admin turns this on in <strong>Settings › Sign-in</strong>.</p>
+            </div>
+            <div class="fd-media">
+              <p><strong>Screenshot</strong><span>recaptured</span></p>
+              <p><strong>Auth diagram</strong><span>Google added in place</span></p>
+            </div>
+          </div>
+          <p class="fd-foot"><span>Written by your agent · reviewed by you</span><span class="fd-ok">✓ verified a1b2c3d</span></p>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap setup" id="setup">
       <h2 class="center">Set up Driftless with your agent</h2>
       <div class="agent-row" role="tablist" aria-label="Agent">
@@ -119,25 +144,50 @@ codex plugin add driftless@driftless</code></pre></div>
       <p class="fine">It asks your agent to follow <a href="/agents">driftlessdocs.dev/agents</a>, a page written for coding agents.</p>
     </section>
 
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="center">How it works</h2>
+      <ol class="tl">
+        <li>
+          <span class="tl-n">1</span>
+          <div class="tl-card">
+            <p class="tl-bar">your-app · #142<span class="tl-state">Open</span></p>
+            <div class="tl-body"><p class="tl-t">Add sign-in with Google</p><pre><span class="fd-ctx">   email(),</span>
+<span class="fd-add">+  google(&#123; clientId &#125;),</span>
+<span class="fd-add">+  &lt;SignInButton … /&gt;</span></pre></div>
+          </div>
+          <p class="tl-cap">You ship a feature</p>
+        </li>
+        <li>
+          <span class="tl-n">2</span>
+          <div class="tl-card">
+            <p class="tl-bar">Docs impact check</p>
+            <div class="tl-body"><p class="tl-t">1 docs page affected</p><p class="tl-row"><code>guides/sign-in</code><span class="tag-review">needs review</span></p><p class="tl-note">Its source map lists both changed files.</p></div>
+          </div>
+          <p class="tl-cap">Driftless finds the page</p>
+        </li>
+        <li>
+          <span class="tl-n">3</span>
+          <div class="tl-card tl-focus">
+            <p class="tl-bar">your-docs · #57<span class="tl-state tl-draft">Draft</span></p>
+            <div class="tl-body"><p class="tl-t">Document Google sign-in</p><ul class="tl-list"><li>sign-in.mdx: new section</li><li>auth-flow.drawio: Google added in place</li><li>sign-in screenshot: recaptured</li></ul></div>
+          </div>
+          <p class="tl-cap">Your agent writes the docs</p>
+        </li>
+        <li>
+          <span class="tl-n tl-done" aria-label="Done">✓</span>
+          <div class="tl-card">
+            <p class="tl-bar">Merged</p>
+            <div class="tl-body"><p class="tl-t">Product first, then docs</p><pre><span>verified:</span>
+<span>  commit: "a1b2c3d"</span></pre></div>
+          </div>
+          <p class="tl-cap">You review and merge</p>
+        </li>
+      </ol>
+      <p class="how-more">A weekly check finds anything that slipped through. <a href="/drift">How drift checks work →</a></p>
+    </section>
+
     <section class="wrap rows">
       <div class="row">
-        <div class="row-copy">
-          <p class="l-eyebrow">Drift checks</p>
-          <h2>Docs go stale quietly. Driftless notices.</h2>
-          <p>Each page lists the product files it describes, and the commit it was checked against. When a pull request changes those files, a check lists the pages to review. A weekly check finds anything that slipped through.</p>
-          <a class="more" href="/drift">How drift checks work <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="art">
-          <svg viewBox="0 0 520 320" aria-hidden="true">
-            <g class="art-lines"><path d="M150 92 H230 V160 H300"></path><path d="M150 228 H230 V160"></path><path d="M420 160 H470"></path></g>
-            <g class="art-card"><rect x="30" y="64" width="120" height="56" rx="10"></rect><text x="90" y="88" class="t-strong">app/server.js</text><text x="90" y="106">changed</text></g>
-            <g class="art-card"><rect x="30" y="200" width="120" height="56" rx="10"></rect><text x="90" y="224" class="t-strong">routers/auth.py</text><text x="90" y="242">no change</text></g>
-            <g class="art-card art-focus"><rect x="300" y="122" width="120" height="76" rx="10"></rect><text x="360" y="150" class="t-strong">quickstart</text><rect x="314" y="164" width="92" height="22" rx="11" class="pill-review"></rect><text x="360" y="179" class="t-review">needs review</text></g>
-          </svg>
-        </figure>
-      </div>
-
-      <div class="row row-flip">
         <div class="row-copy">
           <p class="l-eyebrow">Diagrams</p>
           <h2>Architecture diagrams that stay true to the code</h2>
@@ -149,7 +199,7 @@ codex plugin add driftless@driftless</code></pre></div>
         </figure>
       </div>
 
-      <div class="row">
+      <div class="row row-flip">
         <div class="row-copy">
           <p class="l-eyebrow">Screenshots and clips</p>
           <h2>Product images you never retake by hand</h2>
@@ -323,16 +373,8 @@ codex plugin add driftless@driftless</code></pre></div>
   .l-lead { margin: 0; max-width: 34em; font-size: 19px; line-height: 1.55; color: var(--text-2); }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-  .signature { display: block; width: 100%; height: 300px; margin-top: 40px; }
-  .sig-lines path { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.55; }
-  .sig-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.4; }
-  .sig-node text, .sig-chip text { font-family: var(--mono); font-size: 14px; text-anchor: middle; fill: var(--text-2); }
-  .sig-chip rect { fill: var(--surface); stroke: var(--border-strong); }
-  .sig-review rect { fill: var(--selected); stroke: var(--primary); }
-  .sig-review text { fill: var(--selected-text); }
-  .sig-ok rect { fill: var(--surface-3); stroke: var(--border); }
 
-  .product { position: relative; margin-top: -150px; z-index: 1; padding-bottom: 96px; }
+  .product { position: relative; margin-top: 56px; z-index: 1; padding-bottom: 104px; }
   .l-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 16px; padding: 5px; width: fit-content; max-width: 100%; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
   .l-tab, .agent { min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; color: var(--text-2); }
   .l-tab:hover, .agent:hover { color: var(--text); background: var(--surface-3); }
@@ -369,6 +411,59 @@ codex plugin add driftless@driftless</code></pre></div>
   .fine { margin: 0; font-size: 14px; color: var(--text-3); }
   .fine a { color: var(--selected-text); text-decoration: underline; text-underline-offset: 3px; }
 
+  .feature { padding-block: 24px 112px; display: flex; flex-direction: column; gap: 40px; }
+  .feature-head { max-width: 720px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .feature-head p:not(.l-eyebrow) { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2); }
+  .fd { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; }
+  .fd-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 20px 50px -24px rgb(0 0 0 / 25%); }
+  .fd-bar { margin: 0; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--paper); font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .fd-meta { margin-left: auto; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--text-3); }
+  .fd-code { margin: 0; padding: 8px 0 12px; font-size: 13.5px; line-height: 27px; white-space: normal; overflow-x: auto; }
+  .fd-code span, .tl-body pre span { display: block; padding: 0 16px; white-space: pre; }
+  .fd-file { padding-top: 6px !important; font-size: 12px; color: var(--text-3); }
+  .fd-ctx { color: var(--text-3); }
+  .fd-add { background: var(--selected); color: var(--selected-text); box-shadow: inset 3px 0 0 var(--primary); }
+  .fd-link { position: relative; height: 200px; }
+  .fd-link svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fd-link path { fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; }
+  .fd-link span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border)); font-family: var(--mono); font-size: 11.5px; color: var(--selected-text); white-space: nowrap; }
+  .fd-doc { padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .fd-doc p { margin: 0; }
+  .fd-title { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
+  .fd-new { position: relative; margin-left: -12px; padding: 12px 14px; border-radius: 10px; background: var(--selected); box-shadow: inset 3px 0 0 var(--primary); display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+  .fd-tag { position: absolute; right: 10px; top: 10px; padding: 1px 8px; border-radius: 999px; background: var(--surface); font-family: var(--mono); font-size: 11px; color: var(--selected-text); }
+  .fd-h { font-size: 16px; font-weight: 600; }
+  .fd-media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fd-media p { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; line-height: 1.4; }
+  .fd-media strong { color: var(--text); font-weight: 600; }
+  .fd-media span { color: var(--text-3); }
+  .fd-foot { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-3); }
+  .fd-ok { padding: 4px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-family: var(--mono); font-size: 12px; }
+
+  .how { padding-block: 0 112px; display: flex; flex-direction: column; gap: 40px; }
+  .tl { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .tl::before { content: ''; position: absolute; left: 12%; right: 12%; top: 19px; border-top: 2px dashed color-mix(in srgb, var(--primary) 60%, transparent); }
+  .tl > li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .tl-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--primary); font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--selected-text); }
+  .tl-done { background: var(--primary); color: var(--on-primary); }
+  .tl-card { width: 100%; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -26px rgb(0 0 0 / 30%); }
+  .tl-focus { border: 2px solid var(--primary); box-shadow: 0 0 0 5px var(--selected), 0 18px 40px -26px rgb(0 0 0 / 30%); }
+  .tl-bar { margin: 0; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-2); }
+  .tl-state { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--surface-3); font-size: 11.5px; }
+  .tl-draft { background: var(--selected); color: var(--selected-text); }
+  .tl-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--text-2); }
+  .tl-body p { margin: 0; }
+  .tl-t { font-size: 15.5px; font-weight: 600; color: var(--text); }
+  .tl-body pre { margin: 0 -14px; padding: 6px 0; font-size: 12.5px; line-height: 22px; background: var(--paper); white-space: normal; overflow-x: auto; }
+  .tl-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; }
+  .tl-row code { font-size: 12.5px; color: var(--text); }
+  .tag-review { padding: 2px 8px; border-radius: 999px; background: var(--selected); color: var(--selected-text); font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+  .tl-note { font-size: 12.5px; color: var(--text-3); }
+  .tl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tl-list li::before { content: '✓  '; color: var(--primary); }
+  .tl-cap { margin: 0; font-size: 14px; color: var(--text-2); text-align: center; }
+  .how-more { margin: 0; text-align: center; color: var(--text-2); }
+  .how-more a { color: var(--selected-text); font-weight: 500; }
   .rows { display: flex; flex-direction: column; gap: 112px; padding-bottom: 120px; }
   .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
   .row-flip .row-copy { order: 2; }
@@ -430,6 +525,10 @@ codex plugin add driftless@driftless</code></pre></div>
   .foot-legal { margin: 48px auto 0; color: var(--text-3); font-size: 13.5px; }
 
   @media (max-width: 860px) {
+    .fd { grid-template-columns: 1fr; gap: 16px; }
+    .fd-link { display: none; }
+    .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+    .tl::before { display: none; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .foot-brand { grid-column: 1 / -1; }
   }
@@ -440,11 +539,12 @@ codex plugin add driftless@driftless</code></pre></div>
     .announce { font-size: 12.5px; white-space: nowrap; max-width: 100%; }
     .l-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 16px; scrollbar-width: none; }
     .l-tab { flex: none; }
-    .signature { height: 180px; }
-    .product { margin-top: -40px; }
+      .product { margin-top: 40px; }
     .panel-pad { padding: 20px; }
     .agent { min-width: 0; }
     .cta-inner { padding: 32px 24px; }
+    .tl { grid-template-columns: 1fr; }
+    .fd-media { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .l-card, .btn { transition: none; }
