@@ -1,5 +1,5 @@
 ---
-// The driftlessdocs.dev landing page. site.landing in site/driftless.config.ts serves it at "/".
+// The driftlessdocs.dev landing page. site.landing in driftless.config.ts serves it at "/".
 // Colours and fonts come from the theme tokens, so it follows light and dark mode.
 import LandingLayout from '@driftless/layouts/LandingLayout.astro';
 import Diagram from '@driftless/components/mdx/Diagram.astro';
@@ -8,316 +8,446 @@ import { docsHomeHref } from '@driftless/lib/nav';
 const repo = 'https://github.com/MitchStares/driftless';
 // The Open WebUI example lives in this repo. Link it to its own host once it is deployed.
 const example = 'https://github.com/MitchStares/driftless-site/tree/main/examples/open-webui';
+const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.dev/agents.md';
 ---
 <LandingLayout description="Open-source docs that stay in step with your code. Your coding agent updates pages, diagrams and screenshots from each pull request.">
   <header class="top">
     <nav class="wrap nav" aria-label="Main">
       <a class="brand" href="/">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 15c2.5 0 3-6 6-6s3.5 6 6 6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 15c2.5 0 3-6 6-6s3.5 6 6 6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path></svg>
         Driftless
       </a>
       <div class="nav-links">
         <a href={docsHomeHref}>Docs</a>
-        <a href="#examples">Examples</a>
-        <a href={repo}>GitHub</a>
-        <a class="btn btn-dark" href="#install">Get started</a>
+        <a class="hide-sm" href="/agents">For agents</a>
+        <a class="hide-sm" href="#examples">Examples</a>
+        <a class="hide-sm" href={repo}>GitHub</a>
+        <a class="btn btn-soft hide-sm" href={repo}>Star on GitHub</a>
+        <a class="btn btn-dark" href="#setup">Get started</a>
       </div>
     </nav>
   </header>
 
   <main id="content">
     <section class="hero">
-      <svg class="texture" aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" font-family="var(--mono)" font-size="11">
-        <g class="t-line">
-          <rect x="900" y="36" width="150" height="56" rx="8"></rect>
-          <rect x="1250" y="36" width="150" height="56" rx="8"></rect>
-          <rect x="780" y="736" width="150" height="56" rx="8"></rect>
-          <rect x="1230" y="736" width="150" height="56" rx="8"></rect>
-          <path d="M1050 64H1250M930 764H1005M1155 764H1230"></path>
-        </g>
-        <g class="t-text">
-          <text x="916" y="69">ci</text>
-          <text x="1266" y="69">docs site</text>
-          <text x="796" y="769">api gateway</text>
-          <text x="1246" y="769">postgres</text>
-        </g>
-        <rect class="t-accent" x="1005" y="736" width="150" height="56" rx="8"></rect>
-        <text class="t-accent-text" x="1021" y="769">worker</text>
-      </svg>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="badge"><span>v0.1</span>Open source, MIT, no telemetry</p>
-          <h1>Your code changes. <mark>Your docs</mark> change with it.</h1>
-          <p class="lead">Driftless is a docs site with agent skills. Your coding agent updates pages, diagrams and screenshots from each pull request. You review and merge.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href={repo}>Get started on GitHub</a>
-            <a class="btn btn-ghost" href="#examples">See an example site</a>
-          </div>
+      <div class="wrap hero-copy">
+        <a class="announce" href="/agents"><span class="announce-tag">New</span>Point your coding agent at driftlessdocs.dev <span aria-hidden="true">→</span></a>
+        <h1>Your code changes.<br />Your docs change with it.</h1>
+        <p class="l-lead">Driftless is an open-source docs site with agent skills. Your coding agent updates pages, diagrams and screenshots from each pull request. You review and merge.</p>
+        <div class="actions">
+          <a class="btn btn-dark btn-lg" href="#setup">Get started <span aria-hidden="true">→</span></a>
+          <a class="btn btn-soft btn-lg" href={docsHomeHref}>Read the docs</a>
         </div>
-        <figure class="shot">
-          <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
-          <p class="fig-label" aria-hidden="true">FIG. 01 · A DRIFTLESS PAGE</p>
-          <img class="shot-light" src="/media/example-intro-light.webp" width="1440" height="900" alt="A Driftless docs page: the introduction of the Open WebUI example." />
-          <img class="shot-dark" src="/media/example-intro-dark.webp" width="1440" height="900" alt="A Driftless docs page in dark mode: the introduction of the Open WebUI example." />
-          <div class="status" aria-label="Example drift check result">
-            <p class="status-head"><strong>Docs status</strong><span>drift check</span></p>
-            <p><code>get-started/quickstart</code><span class="tag tag-review">needs review</span></p>
-            <p><code>use/knowledge</code><span class="tag tag-ok">✓ verified</span></p>
-          </div>
-        </figure>
       </div>
-    </section>
 
-    <section class="facts">
-      <p class="wrap"><span><b>4</b> agent skills</span><span><b>2</b> agents with plugins</span><span><b>0</b> servers to run</span><span><b>MIT</b> licence</span></p>
-    </section>
+      <svg class="signature" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="sig-lines">
+          <path d="M-20 164 H80"></path>
+          <path d="M192 164 H250 C300 164 300 124 340 124"></path>
+          <path d="M500 124 H560"></path>
+          <path d="M688 124 H760 C820 124 830 80 900 80 H1050"></path>
+          <path d="M1210 80 H1240"></path>
+          <path d="M1344 80 H1460"></path>
+          <path d="M420 152 V420"></path>
+          <path d="M1130 108 V420"></path>
+        </g>
+        <g class="sig-chip"><rect x="80" y="150" width="112" height="28" rx="14"></rect><text x="136" y="168">product PR</text></g>
+        <g class="sig-node"><rect x="340" y="96" width="160" height="56" rx="10"></rect><text x="420" y="129">docs-update</text></g>
+        <g class="sig-chip sig-review"><rect x="560" y="110" width="128" height="28" rx="14"></rect><text x="624" y="128">needs review</text></g>
+        <g class="sig-node"><rect x="1050" y="52" width="160" height="56" rx="10"></rect><text x="1130" y="85">docs site</text></g>
+        <g class="sig-chip sig-ok"><rect x="1240" y="66" width="104" height="28" rx="14"></rect><text x="1292" y="84">verified</text></g>
+      </svg>
 
-    <section class="wrap section" id="how">
-      <h2>One product change.<br /><span>One small docs change, reviewed by you.</span></h2>
-      <div class="pair">
-        <figure class="card">
-          <figcaption><span>FIG. 02A · PULL REQUEST OPENED</span><span>BEFORE</span></figcaption>
-          <div class="card-body">
-            <p>The check finds the page that describes the changed file.</p>
-            <pre><code>get-started/quickstart  <em>needs review</em>
-  app/server.js  changed</code></pre>
+      <div class="wrap product">
+        <div class="l-tabs" role="tablist" aria-label="What Driftless keeps current">
+          <button type="button" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true" class="l-tab is-active">Docs site</button>
+          <button type="button" role="tab" id="tab-drift" aria-controls="panel-drift" aria-selected="false" class="l-tab" tabindex="-1">Drift check</button>
+          <button type="button" role="tab" id="tab-diagrams" aria-controls="panel-diagrams" aria-selected="false" class="l-tab" tabindex="-1">Diagrams</button>
+          <button type="button" role="tab" id="tab-clips" aria-controls="panel-clips" aria-selected="false" class="l-tab" tabindex="-1">Screenshots and clips</button>
+        </div>
+        <div class="window">
+          <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><p>docs.your-product.com</p></div>
+          <div class="panel" role="tabpanel" id="panel-site" aria-labelledby="tab-site">
+            <img class="shot-light" src="/media/example-intro-light.webp" width="1440" height="900" alt="A Driftless docs site: the introduction page of the Open WebUI example." />
+            <img class="shot-dark" src="/media/example-intro-dark.webp" width="1440" height="900" alt="A Driftless docs site in dark mode: the introduction page of the Open WebUI example." />
           </div>
-        </figure>
-        <figure class="card">
-          <figcaption><span>FIG. 02B · DOCS MERGED</span><span class="accent">AFTER</span></figcaption>
-          <div class="card-body">
-            <p>Your agent updates the page. After the merge, it records the commit.</p>
-            <pre><code>title: Quickstart
+          <div class="panel panel-pad" role="tabpanel" id="panel-drift" aria-labelledby="tab-drift" hidden>
+            <div class="pr">
+              <p class="pr-head"><strong>Docs impact</strong><span>pull request check</span></p>
+              <p>This change touches product files that 1 docs page describes.</p>
+              <pre><code>[ ] get-started/quickstart  <em>needs review</em>
+      app/server.js         changed</code></pre>
+              <p>To draft the docs change, run <code>/docs-update &lt;pr-number&gt;</code>.</p>
+            </div>
+            <div class="pr pr-after">
+              <p class="pr-head"><strong>Docs pull request</strong><span>after the merge</span></p>
+              <pre><code>title: Quickstart
 <em>verified:
   commit: "a1b2c3d"</em></code></pre>
+              <p>The page records the commit it was checked against.</p>
+            </div>
           </div>
+          <div class="panel panel-pad panel-diagram" role="tabpanel" id="panel-diagrams" aria-labelledby="tab-diagrams" hidden>
+            <Diagram name="docs-hosting" alt="Internal docs behind your sign-in: people sign in through your identity provider, then reach your app and a small docs container on your network." />
+          </div>
+          <div class="panel" role="tabpanel" id="panel-clips" aria-labelledby="tab-clips" hidden>
+            <video class="shot-light" src="/media/clip-start-a-chat-light.webm" muted loop playsinline preload="none" aria-label="Clip: choosing a model and asking a question in Open WebUI"></video>
+            <video class="shot-dark" src="/media/clip-start-a-chat-dark.webm" muted loop playsinline preload="none" aria-label="Clip: choosing a model and asking a question in Open WebUI, in dark mode"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap setup" id="setup">
+      <h2 class="center">Set up Driftless with your agent</h2>
+      <div class="agent-row" role="tablist" aria-label="Agent">
+        <button type="button" role="tab" class="agent is-active" aria-selected="true" aria-controls="agent-claude" id="a-claude">Claude Code</button>
+        <button type="button" role="tab" class="agent" aria-selected="false" aria-controls="agent-codex" id="a-codex" tabindex="-1">Codex</button>
+        <button type="button" role="tab" class="agent" aria-selected="false" aria-controls="agent-other" id="a-other" tabindex="-1">Any agent</button>
+      </div>
+      <div class="agent-panel" role="tabpanel" id="agent-claude" aria-labelledby="a-claude"><pre><code>/plugin marketplace add MitchStares/driftless
+/plugin install driftless@driftless</code></pre></div>
+      <div class="agent-panel" role="tabpanel" id="agent-codex" aria-labelledby="a-codex" hidden><pre><code>codex plugin marketplace add MitchStares/driftless
+codex plugin add driftless@driftless</code></pre></div>
+      <div class="agent-panel" role="tabpanel" id="agent-other" aria-labelledby="a-other" hidden><pre><code>gh repo create my-docs --template MitchStares/driftless --clone
+# Your agent reads AGENTS.md and the skills in plugin/skills.</code></pre></div>
+      <p class="or">or</p>
+      <button type="button" class="copy" data-copy={prompt}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        <span class="copy-label">Copy a setup prompt for your agent</span>
+      </button>
+      <p class="fine">It asks your agent to follow <a href="/agents">driftlessdocs.dev/agents</a>, a page written for coding agents.</p>
+    </section>
+
+    <section class="wrap rows">
+      <div class="row">
+        <div class="row-copy">
+          <p class="l-eyebrow">Drift checks</p>
+          <h2>Docs go stale quietly. Driftless notices.</h2>
+          <p>Each page lists the product files it describes, and the commit it was checked against. When a pull request changes those files, a check lists the pages to review. A weekly check finds anything that slipped through.</p>
+          <a class="more" href="/drift">How drift checks work <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="art">
+          <svg viewBox="0 0 520 320" aria-hidden="true">
+            <g class="art-lines"><path d="M150 92 H230 V160 H300"></path><path d="M150 228 H230 V160"></path><path d="M420 160 H470"></path></g>
+            <g class="art-card"><rect x="30" y="64" width="120" height="56" rx="10"></rect><text x="90" y="88" class="t-strong">app/server.js</text><text x="90" y="106">changed</text></g>
+            <g class="art-card"><rect x="30" y="200" width="120" height="56" rx="10"></rect><text x="90" y="224" class="t-strong">routers/auth.py</text><text x="90" y="242">no change</text></g>
+            <g class="art-card art-focus"><rect x="300" y="122" width="120" height="76" rx="10"></rect><text x="360" y="150" class="t-strong">quickstart</text><rect x="314" y="164" width="92" height="22" rx="11" class="pill-review"></rect><text x="360" y="179" class="t-review">needs review</text></g>
+          </svg>
         </figure>
       </div>
-      <figure class="card">
-        <figcaption><span>FIG. 03 · THE LOOP</span><span>WEEKLY SWEEP INCLUDED</span></figcaption>
-        <div class="card-diagram">
-          <Diagram name="docs-loop" alt="A product pull request goes to the docs-update skill, which opens a docs pull request. The docs site builds. A weekly drift check opens an issue for pages to review." />
+
+      <div class="row row-flip">
+        <div class="row-copy">
+          <p class="l-eyebrow">Diagrams</p>
+          <h2>Architecture diagrams that stay true to the code</h2>
+          <p>Diagrams are editable draw.io files, not images. When the infrastructure changes, the agent edits the diagram in place and keeps your manual edits. Exports follow your theme, in light and dark.</p>
+          <a class="more" href="/diagrams">Draw a diagram <span aria-hidden="true">→</span></a>
         </div>
-      </figure>
+        <figure class="art art-diagram">
+          <Diagram name="docs-loop" alt="A product pull request goes to the docs-update skill, which opens a docs pull request. The docs site builds. A weekly drift check opens an issue for pages to review." />
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="row-copy">
+          <p class="l-eyebrow">Screenshots and clips</p>
+          <h2>Product images you never retake by hand</h2>
+          <p>A script captures each screenshot and clip from seeded demo data, in light and dark. After a UI change, run it again. The docs pull request lists the images to recapture.</p>
+          <a class="more" href="/screenshots">Capture images <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="art art-media">
+          <video class="shot-light" src="/media/clip-start-a-chat-light.webm" autoplay muted loop playsinline aria-label="Clip: choosing a model and asking a question in Open WebUI"></video>
+          <video class="shot-dark" src="/media/clip-start-a-chat-dark.webm" autoplay muted loop playsinline aria-label="Clip: choosing a model and asking a question in Open WebUI, in dark mode"></video>
+          <figcaption><code>npm run screenshots &amp;&amp; npm run clips</code></figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="band" id="features">
-      <div class="wrap section">
-        <h2>Prose is the easy part.<br /><span>Driftless keeps the pictures current too.</span></h2>
-        <div class="bento">
-          <div class="card wide">
-            <div class="card-body">
-              <p class="kicker">Diagrams</p>
-              <h3>Editable draw.io, updated in place</h3>
-              <p>The agent edits the diagram that is there. Your manual edits stay. The diagram accent follows your brand colour, in light and dark.</p>
-            </div>
-            <div class="card-diagram">
-              <Diagram name="docs-hosting" alt="Internal docs behind your sign-in: people sign in through your identity provider, then reach your app and a small docs container on your network." />
-            </div>
-          </div>
-          <div class="card">
-            <video class="shot-light" src="/media/clip-start-a-chat-light.webm" autoplay muted loop playsinline aria-label="Clip: choosing a model and asking a question in Open WebUI"></video>
-            <video class="shot-dark" src="/media/clip-start-a-chat-dark.webm" autoplay muted loop playsinline aria-label="Clip: choosing a model and asking a question in Open WebUI, in dark mode"></video>
-            <div class="card-body">
-              <p class="kicker">Media</p>
-              <h3>Screenshots and clips from a script</h3>
-              <p>Captured from seeded demo data, in light and dark. Run it again after a UI change.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body grow">
-              <pre><code>"use/knowledge": &#123;
-  "sources": [
-    "routers/knowledge.py",
-    "retrieval/utils.py", …
-  ]
-&#125;</code></pre>
-            </div>
-            <div class="card-body">
-              <p class="kicker">Source map</p>
-              <h3>Pages linked to code</h3>
-              <p>Each page lists the files it describes and the commit it was checked against.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body grow chips">
-              <span>Claude Code</span><span>Codex</span><span class="dashed">Any agent that reads AGENTS.md</span>
-            </div>
-            <div class="card-body">
-              <p class="kicker">Agents</p>
-              <h3>The agent you already use</h3>
-              <p>One set of skill files. No new runtime and no hosted service.</p>
-            </div>
-          </div>
+    <section class="system">
+      <div class="wrap">
+        <h2 class="center">A system that keeps docs accurate,<br />not one that only writes them</h2>
+        <div class="l-cards">
+          <a class="l-card" href="/drift">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"></path><path d="M14 4v6h6M8 14h8M8 17h5"></path></svg>
+            <h3>Pages linked to code</h3>
+            <p>A source map ties each page to the files it describes.</p>
+          </a>
+          <a class="l-card" href="/linked-prs">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M6 8.5v4a3 3 0 0 0 3 3h6.5"></path></svg>
+            <h3>Linked pull requests</h3>
+            <p>One small docs pull request for each product change.</p>
+          </a>
+          <a class="l-card" href="/skills">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9l3 3-3 3M13 15h4"></path></svg>
+            <h3>The agent you already use</h3>
+            <p>Claude Code, Codex, or any agent that reads AGENTS.md.</p>
+          </a>
+          <a class="l-card" href="/deploy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            <h3>Yours to host</h3>
+            <p>Static files on any host. No telemetry, no account.</p>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="wrap section" id="examples">
-      <h2>See it on real products.<br /><span>Open docs, built and kept current with Driftless.</span></h2>
+    <section class="wrap examples" id="examples">
+      <h2 class="center">See it on real products</h2>
       <div class="pair">
-        <a class="card example" href={example}>
+        <a class="ex" href={example}>
           <img class="shot-light" src="/media/example-intro-light.webp" width="1440" height="900" alt="" />
           <img class="shot-dark" src="/media/example-intro-dark.webp" width="1440" height="900" alt="" />
-          <div class="card-body">
-            <p class="example-title"><strong>Open WebUI</strong><span>Unofficial example</span></p>
+          <div class="ex-body">
+            <p class="ex-title"><strong>Open WebUI</strong><span>Unofficial example</span></p>
             <p>21 pages, 3 diagrams, 13 screenshots and 1 clip, all from a script and demo data.</p>
-            <p class="more">Open the example ›</p>
           </div>
         </a>
-        <div class="card example">
-          <div class="placeholder"><span>Flight Path docs</span></div>
-          <div class="card-body">
-            <p class="example-title"><strong>Flight Path</strong><span class="tag tag-review">Coming soon</span></p>
-            <p>The product Driftless was first built for. Its public docs will live here as a second example.</p>
+        <div class="ex">
+          <div class="ex-placeholder"><span>Flight Path docs</span></div>
+          <div class="ex-body">
+            <p class="ex-title"><strong>Flight Path</strong><span class="soon">Coming soon</span></p>
+            <p>The product Driftless was first built for. Its public docs will be the second example.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="install" id="install">
-      <div class="wrap install-grid">
+    <section class="cta">
+      <div class="wrap cta-inner">
         <div>
-          <h2>Start in your agent.<br /><span>Your first pages in one run.</span></h2>
-          <p>Install the skills, then run <code>driftless-init</code> in your app's repo. It reads your code and drafts the first pages.</p>
-          <p>Or ask your agent: <code>Set up Driftless for this repo, from driftlessdocs.dev/agents</code>.</p>
-          <p class="small">No telemetry and no account. The built site loads nothing from other hosts.</p>
+          <h2>Accurate docs.<br />Owned by you.</h2>
+          <p>Open source under MIT. Your repo, your agent, your host.</p>
         </div>
-        <div class="terminal">
-          <p class="term-label">Claude Code</p>
-          <pre><code>/plugin marketplace add MitchStares/driftless
-/plugin install driftless@driftless</code></pre>
-          <p class="term-label">Codex</p>
-          <pre><code>codex plugin marketplace add MitchStares/driftless
-codex plugin add driftless@driftless</code></pre>
-          <p class="term-label">Other agents</p>
-          <pre><code>Clone the repo. Your agent reads AGENTS.md.</code></pre>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#setup">Get started <span aria-hidden="true">→</span></a>
+          <a class="btn btn-soft btn-lg" href={repo}>View on GitHub</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap foot">
-    <span>MIT licence. Driftless started as the docs system for Flight Path.</span>
-    <span class="foot-links"><a href={repo}>GitHub</a><a href={docsHomeHref}>Docs</a><a href={`${repo}/blob/main/PRIVACY.md`}>Privacy</a></span>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6 15c2.5 0 3-6 6-6s3.5 6 6 6" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path></svg>
+          Driftless
+        </a>
+        <p>Docs that stay in step with your code. Started as the docs system for Flight Path.</p>
+      </div>
+      <div><h3>Product</h3><a href={docsHomeHref}>Docs</a><a href="/agents">For coding agents</a><a href="/setup">Set up your site</a><a href="/deploy">Deploy</a></div>
+      <div><h3>Keep it current</h3><a href="/linked-prs">Linked pull requests</a><a href="/drift">Drift checks</a><a href="/diagrams">Diagrams</a><a href="/screenshots">Screenshots and clips</a></div>
+      <div><h3>Project</h3><a href={repo}>GitHub</a><a href={example}>Example site</a><a href={`${repo}/blob/main/PRIVACY.md`}>Privacy</a><a href={`${repo}/blob/main/LICENSE`}>MIT licence</a></div>
+    </div>
+    <p class="wrap foot-legal">© Driftless contributors. Built with Driftless.</p>
   </footer>
 </LandingLayout>
+
+<script>
+  // Tabs: the product window and the agent row. Arrow keys move between tabs.
+  function tabs(listSelector: string) {
+    const list = document.querySelector(listSelector);
+    if (!list) return;
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (b: HTMLButtonElement) => {
+      for (const o of buttons) {
+        const on = o === b;
+        o.classList.toggle('is-active', on);
+        o.setAttribute('aria-selected', String(on));
+        o.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(o.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !on;
+        panel?.querySelectorAll('video').forEach((v) => (on ? v.play().catch(() => {}) : v.pause()));
+      }
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+  }
+  tabs('.l-tabs');
+  tabs('.agent-row');
+
+  // Copy the setup prompt.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const label = b.querySelector('.copy-label');
+      const text = label?.textContent;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied. Paste it into your agent.';
+      } catch {
+        if (label) label.textContent = b.dataset.copy ?? '';
+      }
+      setTimeout(() => { if (label && text) label.textContent = text; }, 2400);
+    });
+  });
+</script>
 
 <style>
   .wrap { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
   a { color: inherit; }
   code, pre { font-family: var(--mono); }
+  .center { text-align: center; margin-inline: auto; }
 
-  .top { border-bottom: 1px solid var(--border); }
-  .nav { min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--text); }
-  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px; }
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
   .nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text-2); }
   .nav-links a:not(.btn):hover { color: var(--text); }
+  .nav-links .btn { margin-left: 6px; }
 
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; font-size: 16px; }
-  .nav .btn { min-height: 40px; padding: 0 16px; font-weight: 500; font-size: 15px; margin-left: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 500; font-size: 14.5px; white-space: nowrap; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+  .btn-lg { min-height: 48px; padding: 0 22px; font-size: 16px; }
+  .btn-dark { background: var(--text); color: var(--bg); }
+  .btn-dark:hover { background: color-mix(in srgb, var(--text) 85%, var(--bg)); }
   .btn-primary { background: var(--primary); color: var(--on-primary); }
   .btn-primary:hover { background: var(--primary-hover); }
-  .btn-dark { background: var(--text); color: var(--bg); }
-  .btn-ghost { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 500; }
+  .btn-soft { background: var(--surface-3); color: var(--text); }
+  .btn-soft:hover { background: color-mix(in srgb, var(--surface-3) 80%, var(--text) 6%); }
 
-  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
-  .texture { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .t-line { stroke: var(--border-strong); stroke-width: 1.25; }
-  .t-text { fill: var(--text-3); opacity: 0.6; }
-  .t-accent { stroke: var(--primary); stroke-width: 1.5; }
-  .t-accent-text { fill: var(--selected-text); }
-  .hero-grid { position: relative; padding-block: 88px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center; }
-  .hero-copy { display: flex; flex-direction: column; gap: 24px; }
-  .badge { align-self: flex-start; display: inline-flex; white-space: nowrap; max-width: 100%; align-items: center; gap: 10px; margin: 0; min-height: 30px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--text-2); }
-  .badge span { flex: none; font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--selected); color: var(--selected-text); }
-  h1 { margin: 0; font-size: clamp(44px, 5.6vw, 76px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--text); }
-  h1 mark { background: var(--primary); color: var(--on-primary); padding: 0 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--text-2); max-width: 32em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero { position: relative; padding-top: 96px; overflow: hidden; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; position: relative; z-index: 1; }
+  .announce { display: inline-flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 14px 0 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13.5px; color: var(--text-2); }
+  .announce:hover { border-color: var(--border-strong); color: var(--text); }
+  .announce-tag { padding: 3px 9px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 12px; font-weight: 600; }
+  h1 { margin: 0; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; color: var(--text); max-width: 14em; }
+  .l-lead { margin: 0; max-width: 34em; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-  .shot { position: relative; margin: 28px 16px 28px 0; }
-  .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-  .crop { position: absolute; width: 20px; height: 20px; border: 0 solid var(--primary); }
-  .crop.tl { left: -14px; top: -14px; border-left-width: 2px; border-top-width: 2px; }
-  .crop.tr { right: -14px; top: -14px; border-right-width: 2px; border-top-width: 2px; }
-  .crop.bl { left: -14px; bottom: -14px; border-left-width: 2px; border-bottom-width: 2px; }
-  .crop.br { right: -14px; bottom: -14px; border-right-width: 2px; border-bottom-width: 2px; }
-  .fig-label { position: absolute; left: 10px; top: -38px; margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-3); }
-  .status { position: absolute; left: -32px; bottom: -40px; width: min(330px, 85%); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; }
-  .status p { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; }
-  .status p:nth-child(2) { padding-top: 12px; }
-  .status p:last-child { padding-bottom: 12px; }
-  .status-head { border-bottom: 1px solid var(--border); padding-block: 9px !important; }
-  .status-head span { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
-  .status code { font-size: 12.5px; color: var(--text); }
-  .tag { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .tag-review { background: var(--selected); color: var(--selected-text); }
-  .tag-ok { background: var(--surface-3); color: var(--text-2); }
+  .signature { display: block; width: 100%; height: 300px; margin-top: 40px; }
+  .sig-lines path { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.55; }
+  .sig-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.4; }
+  .sig-node text, .sig-chip text { font-family: var(--mono); font-size: 14px; text-anchor: middle; fill: var(--text-2); }
+  .sig-chip rect { fill: var(--surface); stroke: var(--border-strong); }
+  .sig-review rect { fill: var(--selected); stroke: var(--primary); }
+  .sig-review text { fill: var(--selected-text); }
+  .sig-ok rect { fill: var(--surface-3); stroke: var(--border); }
 
-  .facts { border-bottom: 1px solid var(--border); }
-  .facts p { margin: 0 auto; padding-block: 18px; display: flex; flex-wrap: wrap; gap: 12px 44px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
-  .facts b { color: var(--selected-text); font-weight: 500; }
+  .product { position: relative; margin-top: -150px; z-index: 1; padding-bottom: 96px; }
+  .l-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 16px; padding: 5px; width: fit-content; max-width: 100%; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+  .l-tab, .agent { min-height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; color: var(--text-2); }
+  .l-tab:hover, .agent:hover { color: var(--text); background: var(--surface-3); }
+  .l-tab.is-active, .agent.is-active { background: var(--primary); color: var(--on-primary); }
+  .window { border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 24px 60px -24px rgb(0 0 0 / 22%); }
+  .window-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--paper); }
+  .window-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .window-bar p { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: var(--surface); font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  .panel img, .panel video { display: block; width: 100%; height: auto; }
+  .panel-pad { padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; align-items: start; background: var(--paper); }
+  .panel-diagram { display: flex; justify-content: center; background: var(--d-paper); }
+  .panel-diagram :global(figure) { margin: 0; width: 100%; max-width: 760px; }
+  .panel-diagram :global(.diagram-canvas), .art-diagram :global(.diagram-canvas) { border: 0; padding: 0; }
+  .panel-diagram :global(.diagram-canvas svg), .art-diagram :global(.diagram-canvas svg) { min-width: 0; }
+  .pr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: var(--text-2); }
+  .pr p { margin: 0; }
+  .pr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .pr-head strong { color: var(--text); font-weight: 600; }
+  .pr-head span { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  .pr pre { margin: 0; padding: 14px 16px; border-radius: 8px; background: var(--paper); font-size: 13px; line-height: 1.7; white-space: pre-wrap; color: var(--text); }
+  .pr em { font-style: normal; color: var(--selected-text); font-weight: 500; }
+  .pr code { font-size: 13px; color: var(--text); }
 
-  .section { padding-block: 104px; display: flex; flex-direction: column; gap: 40px; }
-  h2 { margin: 0; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; color: var(--text); max-width: 720px; }
-  h2 span { color: var(--text-3); }
-  h3 { margin: 0; font-size: 19px; font-weight: 600; color: var(--text); }
+  h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+
+  .setup { padding-block: 24px 112px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .agent-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 7px; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, var(--border)); border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 5px var(--selected); }
+  .agent { min-width: 150px; background: var(--paper); font-weight: 500; color: var(--text); }
+  .agent-panel { width: min(640px, 100%); }
+  .agent-panel pre { margin: 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 14px; line-height: 1.8; white-space: pre-wrap; color: var(--text); }
+  .or { margin: 0; font-size: 14px; color: var(--text-3); }
+  .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 14.5px; color: var(--text); }
+  .copy:hover { border-color: var(--border-strong); }
+  .fine { margin: 0; font-size: 14px; color: var(--text-3); }
+  .fine a { color: var(--selected-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  .rows { display: flex; flex-direction: column; gap: 112px; padding-bottom: 120px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
+  .row-flip .row-copy { order: 2; }
+  .row-copy { display: flex; flex-direction: column; gap: 16px; }
+  .row-copy h2 { font-size: clamp(28px, 3vw, 38px); }
+  .row-copy p:not(.eyebrow) { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2); }
+  .l-eyebrow { margin: 0; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--selected-text); }
+  .more { align-self: flex-start; font-weight: 500; color: var(--selected-text); }
+  .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .art { margin: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--paper); padding: 28px; }
+  .art svg { display: block; width: 100%; height: auto; }
+  .art-lines path { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.6; }
+  .art-card rect:first-child { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.3; }
+  .art-focus rect:first-child { stroke: var(--primary); stroke-width: 1.8; }
+  .art-card text { font-family: var(--mono); font-size: 12px; text-anchor: middle; fill: var(--text-3); }
+  .art-card .t-strong { font-family: var(--font); font-size: 14px; font-weight: 600; fill: var(--text); }
+  .pill-review { fill: var(--selected); }
+  .art-card .t-review { font-size: 11.5px; fill: var(--selected-text); }
+  .art-diagram { background: var(--d-paper); }
+  .art-diagram :global(figure) { margin: 0; }
+  .art-media { padding: 0; overflow: hidden; }
+  .art-media video { display: block; width: 100%; height: auto; background: #000; }
+  .art-media figcaption { padding: 12px 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+
+  .system { padding-block: 112px; border-block: 1px solid var(--border); background: var(--paper); }
+  .system h2 { max-width: 18em; }
+  .l-cards { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .l-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--selected-text); transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+  .l-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .l-card h3 { margin: 6px 0 0; font-size: 17px; font-weight: 600; color: var(--text); }
+  .l-card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+  .examples { padding-block: 112px; display: flex; flex-direction: column; gap: 40px; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
-  .card { margin: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-  .card figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text-3); }
-  .card figcaption .accent { color: var(--selected-text); }
-  .card-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); font-size: 15.5px; }
-  .card-body p { margin: 0; }
-  .card-body.grow { flex: 1; }
-  .card pre { margin: 0; padding: 14px 16px; background: var(--paper); border-radius: 8px; font-size: 13px; line-height: 1.7; white-space: pre-wrap; color: var(--text); }
-  .card pre em { font-style: normal; font-weight: 500; color: var(--selected-text); }
-  .card-diagram { padding: 24px; background: var(--d-paper); display: flex; justify-content: center; }
-  .card-diagram :global(figure) { margin: 0; width: 100%; max-width: 780px; }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--selected-text); }
-  .card video { display: block; width: 100%; height: auto; background: #000; }
+  .ex { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); color: var(--text); }
+  a.ex:hover { border-color: var(--border-strong); }
+  .ex img { width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+  .ex-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; color: var(--text-2); }
+  .ex-body p { margin: 0; }
+  .ex-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .ex-title strong { font-size: 19px; font-weight: 600; color: var(--text); }
+  .ex-title span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
+  .ex-title .soon { padding: 2px 9px; border-radius: 999px; background: var(--selected); color: var(--selected-text); text-transform: none; letter-spacing: 0; }
+  .ex-placeholder { aspect-ratio: 16 / 10; display: grid; place-items: center; border-bottom: 1px solid var(--border); background: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
 
-  .band { background: var(--paper); border-block: 1px solid var(--border); }
-  .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-  .bento .wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-  .bento .wide .card-body { justify-content: flex-end; padding: 36px; }
-  .bento .wide h3 { font-size: 24px; }
-  .chips { flex-direction: row; flex-wrap: wrap; align-content: center; gap: 8px; }
-  .chips span { padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text); }
-  .chips .dashed { border-style: dashed; font-weight: 400; color: var(--text-2); }
+  .cta { padding-block: 0 112px; }
+  .cta-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; padding: 56px; border-radius: 24px; background: var(--selected); border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border)); }
+  .cta-inner h2 { font-size: clamp(32px, 4vw, 48px); }
+  .cta-inner p { margin: 12px 0 0; font-size: 17px; color: var(--text-2); }
+  .cta .actions { justify-content: flex-start; }
 
-  .example { color: var(--text); }
-  .example img { width: 100%; height: auto; border-bottom: 1px solid var(--border); }
-  .example-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .example-title strong { font-size: 19px; font-weight: 600; color: var(--text); }
-  .example-title > span:not(.tag) { font-family: var(--mono); font-size: 12px; color: var(--text-3); text-transform: uppercase; }
-  .more { color: var(--selected-text); font-weight: 500; }
-  a.example:hover { border-color: var(--border-strong); }
-  .placeholder { aspect-ratio: 16 / 10; display: grid; place-items: center; border-bottom: 1px solid var(--border); background: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  .foot { border-top: 1px solid var(--border); padding-block: 56px 32px; font-size: 14.5px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+  .foot-grid > div { display: flex; flex-direction: column; gap: 10px; }
+  .foot-grid h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .foot-grid a:not(.brand) { color: var(--text-2); }
+  .foot-grid a:not(.brand):hover { color: var(--text); }
+  .foot-brand p { margin: 0; max-width: 22em; color: var(--text-2); line-height: 1.55; }
+  .foot-legal { margin: 48px auto 0; color: var(--text-3); font-size: 13.5px; }
 
-  .install { background: #253241; color: #eef1e6; }
-  .install-grid { padding-block: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 48px; align-items: start; }
-  .install h2 { color: #eef1e6; }
-  .install h2 span { color: #9aa7b6; }
-  .install p { color: #c3ccd6; margin: 16px 0 0; }
-  .install p code { color: #7ed6cb; font-size: 15px; }
-  .install .small { font-size: 15px; }
-  .terminal { border: 1px solid #3b4a5c; border-radius: 12px; background: #1c2633; padding: 8px 20px 20px; }
-  .terminal .term-label { margin: 14px 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa7b6; }
-  .terminal pre { margin: 0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; color: #eef1e6; }
-
-  .foot { padding-block: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-2); }
-  .foot-links { display: flex; gap: 20px; }
-  .foot a { color: var(--selected-text); }
-
+  @media (max-width: 860px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
   @media (max-width: 640px) {
-    .status { position: static; width: 100%; margin-top: 16px; }
-    .shot { margin-right: 0; }
-    .nav { flex-wrap: nowrap; }
-    .nav-links { flex-wrap: nowrap; gap: 0; font-size: 14px; }
+    .hide-sm { display: none !important; }
     .nav-links a:not(.btn) { padding: 0 8px; }
-    .nav .btn { display: none; }
-    .texture { display: none; }
+    .hero { padding-top: 56px; }
+    .announce { font-size: 12.5px; white-space: nowrap; max-width: 100%; }
+    .l-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 16px; scrollbar-width: none; }
+    .l-tab { flex: none; }
+    .signature { height: 180px; }
+    .product { margin-top: -40px; }
+    .panel-pad { padding: 20px; }
+    .agent { min-width: 0; }
+    .cta-inner { padding: 32px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .l-card, .btn { transition: none; }
+    .l-card:hover { transform: none; }
   }
 </style>
