@@ -74,10 +74,12 @@ The Driftless repo checks the two upstream plugins each week. When one has a new
 
 ## Use them from the product repo
 
-`docs-update` usually runs in the product repo, when a pull request is ready. To tell it where the docs are, add `.driftless.json` to the product repo root:
+`docs-update` usually runs in the product repo, in the same session that built the feature. It reads `.driftless.json` at the product repo root to find the docs:
 
 ```json
-{ "docsPath": "../my-docs" }
+{ "docsPath": "docs-site" }
 ```
 
-Then run `/docs-update` on the pull request's branch. In Codex, ask it to "run docs-update for this pull request". It decides if docs are needed, drafts a docs pull request, and links the two.
+In-app, `init` writes this file. For a separate docs repo, add it yourself with the path to the docs repo, such as `../my-docs`.
+
+Then run `/docs-update` on the feature branch. In Codex, ask it to "run docs-update for this change". It decides if the change needs docs. In-app, it commits the docs change to the same branch, before you open the pull request. With a separate repo, it drafts a docs pull request and links the two.

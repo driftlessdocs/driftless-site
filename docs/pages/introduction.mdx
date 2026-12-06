@@ -6,13 +6,13 @@ description: What Driftless is, and how it keeps docs in step with code.
 Driftless is an open-source docs site with agent skills. Your coding agent writes pages from your code and updates them from each pull request. It also keeps draw.io diagrams, screenshots and clips current. You review every change.
 
 <CardGroup>
-  <Card title="Set up your site" href="/setup" icon="settings">Clone the starter, name the site and connect your product repo.</Card>
+  <Card title="Set up your site" href="/setup" icon="settings">Create the site in your app repo or a repo of its own, and name it.</Card>
   <Card title="Install the skills" href="/skills" icon="sparkles">Add the skills to Claude Code, Codex or another agent.</Card>
 </CardGroup>
 
 ## How it works
 
-Each docs page lists the product files it describes, and the commit it was checked against. When a pull request changes those files, a check lists the pages to review. Your agent drafts a linked docs pull request. A weekly check finds anything that slipped through.
+Each docs page lists the product files it describes. The agent that builds a feature also updates the pages that the feature changes, in the same session. If the docs are in your app repo, the docs change goes in the same pull request. If they are in a repo of their own, the agent drafts a linked docs pull request. On each pull request, a check lists the pages to review. A weekly check finds anything that slipped through.
 
 <Diagram name="docs-loop" alt="A product pull request goes to the docs-update skill, which opens a docs pull request. The docs pull request builds the docs site. Each week a drift check compares written pages with the product code and opens an issue for pages to review." caption="How Driftless keeps docs current" />
 
@@ -33,4 +33,4 @@ Driftless has no telemetry and no hosted service. The site is static files on an
 
 The drift check compares file paths. A changed file means that a page can be out of date. It does not prove that the page is wrong. A person or an agent still reads the page and the change.
 
-These docs are built with Driftless, and they describe this repo. The same drift checks keep them current.
+These docs are built with Driftless, in a repo of their own, and they describe the Driftless repo. The same drift checks keep them current.

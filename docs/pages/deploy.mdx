@@ -15,7 +15,9 @@ description: Publish the docs on a static host, or run them in a small container
 | Azure Static Web Apps | `npm run build` | `dist` |
 | GitHub Pages | `npm run build` | `dist` (with a custom domain) |
 
-Set the Node version to 24 on the host. Set `SITE_URL` to the public address of the site.
+Set the Node version to 24 on the host. Set `SITE_URL` to the public address of the site. For an in-app site, set the root directory, or base directory, to the site folder, such as `docs-site`. The host then reads the output folder from inside it.
+
+Driftless needs no account with any host. These hosts are examples only.
 
 ## Internal docs in a container
 
@@ -25,7 +27,9 @@ Docs for an internal application, or for one customer's deployment, should not b
 
 <Steps>
   <Step title="Build the image">
-    The repo has a `Dockerfile`. It builds the site, then serves it with unprivileged nginx on port 8080. The image is about 20 MB to download.
+    The Driftless repo has a `Dockerfile` and an `nginx.conf`. Copy both into your site folder. The `Dockerfile` builds the site, then serves it with unprivileged nginx on port 8080. The image is about 20 MB to download.
+
+    Run the build in the site folder:
 
     ```bash
     docker build -t my-docs .
@@ -57,9 +61,14 @@ The container serves files to anyone who can reach it. It has no sign-in of its 
 
 ## Checks on each pull request
 
-`.github/workflows/ci.yml` builds the site for each pull request, so a broken page cannot merge unseen.
+Each layout has a workflow template in `node_modules/driftless-docs/templates/github/`.
 
-To list the docs pages that each product pull request affects, add the docs impact workflow to the product repo. Refer to [Linked pull requests](/linked-prs#check-each-pull-request-automatically).
+| Layout | Workflow | What it does |
+|---|---|---|
+| In-app | `docs-check.yml` in the app repo | Lists the pages that each pull request affects. When the pull request changes docs, it builds the site and attaches `dist` to the run, so reviewers can open the built pages. |
+| Separate | `docs-impact.yml` in the product repo, `drift.yml` in the docs repo | Lists the pages that each product pull request affects, and checks every page each week. |
+
+A build artifact works on every host. If your host makes preview deployments for pull requests, you can use those too. Refer to [Linked pull requests](/linked-prs#check-each-pull-request-automatically).
 
 ## Privacy
 

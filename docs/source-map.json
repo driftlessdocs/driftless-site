@@ -16,7 +16,9 @@
       "sources": [
         "AGENTS.md",
         "plugin/skills/driftless-init/SKILL.md",
-        "README.md"
+        "README.md",
+        "bin/driftless-docs.mjs",
+        "templates/site/AGENTS.md"
       ],
       "visuals": []
     },
@@ -26,7 +28,8 @@
         "driftless.config.ts",
         "src/lib/types.ts",
         "src/lib/theme.ts",
-        "astro.config.mjs"
+        "astro.config.mjs",
+        "bin/driftless-docs.mjs"
       ],
       "visuals": []
     },
@@ -37,7 +40,8 @@
         ".claude-plugin/marketplace.json",
         ".agents/plugins/marketplace.json",
         "plugin/.codex-plugin/plugin.json",
-        "AGENTS.md"
+        "AGENTS.md",
+        "plugin/skills/docs-update/SKILL.md"
       ],
       "visuals": []
     },
@@ -47,7 +51,10 @@
         "Dockerfile",
         "nginx.conf",
         ".github/workflows/ci.yml",
-        "PRIVACY.md"
+        "PRIVACY.md",
+        "templates/github/docs-check.yml",
+        "templates/github/docs-impact.yml",
+        "templates/github/drift.yml"
       ],
       "visuals": [
         "diagram: docs-hosting"
@@ -94,7 +101,8 @@
       "type": "concept",
       "sources": [
         "plugin/skills/docs-update/SKILL.md",
-        "templates/github/docs-impact.yml"
+        "templates/github/docs-impact.yml",
+        "templates/github/docs-check.yml"
       ],
       "visuals": [
         "diagram: linked-prs"
@@ -105,7 +113,10 @@
       "sources": [
         "scripts/check-drift.mjs",
         "scripts/check-source-map.mjs",
-        ".github/workflows/drift.yml"
+        ".github/workflows/drift.yml",
+        "scripts/lib/site.mjs",
+        "templates/github/drift.yml",
+        "templates/github/docs-check.yml"
       ],
       "visuals": [
         "diagram: docs-loop"

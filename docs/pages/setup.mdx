@@ -3,9 +3,9 @@ title: Set up your site
 description: Name, logo, theme and the product repo.
 ---
 
-Driftless keeps your settings in one file and your content in one folder. Framework code is in `src`, and you seldom need to change it.
+Driftless keeps your settings in one file and your content in one folder. A site created with `init` holds only these files. The framework is in `node_modules/driftless-docs`, and `npm update driftless-docs` upgrades it.
 
-| Path | What it holds |
+| Path in the site folder | What it holds |
 |---|---|
 | `driftless.config.ts` | Site name, logo, versions, Ask, product repo, capture and diagram settings |
 | `docs/nav.ts` | Tabs, groups and pages |
@@ -13,21 +13,39 @@ Driftless keeps your settings in one file and your content in one folder. Framew
 | `docs/diagrams/` | `.drawio` sources and their exported `.svg` files |
 | `docs/source-map.json` | The product files behind each page |
 | `public/brand/`, `public/product/`, `public/logos/` | Your logo, product images and clips, and integration logos |
-| `src/styles/tokens.css` | Default theme colours for light and dark |
 | `STYLE-GUIDE.md` | How to write pages |
+| `AGENTS.md` | Instructions for coding agents that work in the site folder |
+
+## Choose the layout
+
+The site folder can live in your app repo, or in a repo of its own.
+
+| Layout | Where the site goes | Choose it when |
+|---|---|---|
+| **In-app** (recommended) | A folder in the app repo, such as `docs-site` | You own the app. The docs change in the same pull request as the code. |
+| **Separate** | A docs repo of its own | You document someone else's project, another team owns the docs, or one site covers several products. |
+
+The drift checks and the skills find the layout from git, so the two need no different settings.
 
 ## Start a new site
 
 <Steps>
-  <Step title="Copy the template">
-    On GitHub, select **Use this template**. Or clone the repo and start fresh history:
+  <Step title="Create the site folder">
+    For an in-app site, run this in your app repo:
 
     ```bash
-    git clone https://github.com/MitchStares/driftless my-docs
-    cd my-docs && rm -rf .git && git init
-    npm install
-    npm run dev
+    npx github:MitchStares/driftless init docs-site
+    cd docs-site && npm install && npm run dev
     ```
+
+    For a separate site, run it beside your app repo, then start a repo:
+
+    ```bash
+    npx github:MitchStares/driftless init my-docs
+    cd my-docs && git init && npm install && npm run dev
+    ```
+
+    In-app, `init` also writes `.driftless.json` at the app repo root. It tells the skills where the docs are.
   </Step>
   <Step title="Name the site">
     In `driftless.config.ts`, set `site.name`, `site.docsTitle`, `site.website` and `site.home`. Remove `site.cta` to hide the header button.
@@ -39,7 +57,7 @@ Driftless keeps your settings in one file and your content in one folder. Framew
     Set `theme` in `driftless.config.ts`. Leave it out to keep system fonts and the default accent. Refer to [Fonts and colours](#fonts-and-colours).
   </Step>
   <Step title="Connect the product repo">
-    Set `product.repo`, `product.path` and `product.ref`. The drift checks and the agent skills read these.
+    Set `product.repo`, `product.path` and `product.ref`. The drift checks and the agent skills read these. In-app, `init` already set `product.path` to the repo root.
   </Step>
 </Steps>
 
@@ -65,18 +83,18 @@ theme: {
 
 Your own site serves every font file. No setting loads a font from another host.
 
-For finer control, change the default values in `src/styles/tokens.css`. Each light value has a dark value under `[data-theme='dark']`.
+The default values are in `src/styles/tokens.css` in the framework. Each light value has a dark value under `[data-theme='dark']`.
 
 ## Or let an agent do it
 
-Install the [agent skills](/skills), open Claude Code in your docs repo, and run `/driftless-init`. It reads your product code, proposes a structure, and fills in the config, the nav and the source map.
+Install the [agent skills](/skills), open Claude Code in your app repo, and run `/driftless-init`. It asks which layout you want, creates the site folder, reads your product code, proposes a structure, and fills in the config, the nav and the source map.
 
 ## More than one site in a repo
 
-A site is a folder with `driftless.config.ts`, `docs/` and `public/`. The repo root is one. To build another, set `DRIFTLESS_ROOT`:
+A site is a folder with `driftless.config.ts`, `docs/` and `public/`. Each `driftless-docs` command works on the folder you run it in. To work on another folder, set `DRIFTLESS_ROOT`:
 
 ```bash
-DRIFTLESS_ROOT=examples/open-webui npm run build
+DRIFTLESS_ROOT=examples/open-webui npx driftless-docs build
 ```
 
-Every script reads `DRIFTLESS_ROOT`, including the screenshots, diagrams and drift checks. The [Open WebUI example](https://github.com/MitchStares/driftless-site/tree/main/examples/open-webui) works this way.
+Every command reads `DRIFTLESS_ROOT`, including the screenshots, diagrams and drift checks. The [Open WebUI example](https://github.com/MitchStares/driftless-site/tree/main/examples/open-webui) works this way.
