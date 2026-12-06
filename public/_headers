@@ -1,0 +1,3 @@
+# Cloudflare static assets: response headers for the home page, so agents find the machine-readable files.
+/
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </agents.md>; rel="service-doc"; type="text/markdown", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </sitemap.xml>; rel="sitemap"; type="application/xml"

@@ -41,6 +41,18 @@ export default defineConfig({
         },
       },
     },
+    {
+      // driftlessdocs.com only: the Agent Skills Discovery index of the Driftless skills in plugin/skills.
+      // Example sites in examples/ do not publish it.
+      name: 'driftless-agent-skills',
+      hooks: {
+        'astro:config:setup': ({ injectRoute }) => {
+          if (root !== resolve('.')) return;
+          injectRoute({ pattern: '/.well-known/agent-skills/index.json', entrypoint: './src/routes/agent-skills-index.json.ts' });
+          injectRoute({ pattern: '/.well-known/agent-skills/[name]/SKILL.md', entrypoint: './src/routes/agent-skill.md.ts' });
+        },
+      },
+    },
   ],
   // @site is the site folder. @driftless is the framework, for landing pages in any site folder.
   vite: { resolve: { alias: { '@site': root, '@driftless': resolve('src') } } },

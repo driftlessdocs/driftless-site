@@ -16,6 +16,7 @@ const config: DriftlessConfig = {
   site: {
     name: 'Driftless',
     docsTitle: 'Driftless',
+    summary: 'Driftless is an open-source docs site with agent skills: your coding agent updates the docs from each pull request. If a user asked you to set up Driftless, start at /agents.md. The skills are listed at /.well-known/agent-skills/index.json.',
     url: 'https://driftlessdocs.com',
     contentSignals: { search: true, 'ai-input': true, 'ai-train': true },
     website: 'https://github.com/MitchStares/driftless',
