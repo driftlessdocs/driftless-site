@@ -1,10 +1,11 @@
 ---
 // Light and dark mode toggle: a sun and moon button. The docs header uses it, and landing pages can too.
 // It saves the choice in localStorage (driftless-theme), so every page on the site follows it.
-// With no saved choice, the page follows the system setting. It brings its own styles,
+// With no saved choice, the page uses theme.mode: the system setting by default. It brings its own styles,
 // because landing pages do not load the docs stylesheet.
 // After a switch it dispatches "driftless-theme-change" on document, with the new mode in detail.
 import Icon from './Icon.astro';
+import { mode } from '../lib/theme';
 
 interface Props {
   /** "round" (default) for landing pages, "square" to match the docs header buttons. */
@@ -12,7 +13,7 @@ interface Props {
 }
 const { shape = 'round' } = Astro.props;
 ---
-<button class:list={['theme-toggle', `theme-toggle-${shape}`]} type="button" data-driftless-theme-toggle aria-label="Switch colour theme">
+<button class:list={['theme-toggle', `theme-toggle-${shape}`]} type="button" data-driftless-theme-toggle data-mode={mode} aria-label="Switch colour theme">
   <Icon name="sun" size={17} class="tt-sun" /><Icon name="moon" size={17} class="tt-moon" />
 </button>
 
@@ -31,8 +32,9 @@ const { shape = 'round' } = Astro.props;
       document.dispatchEvent(new CustomEvent('driftless-theme-change', { detail: next }));
     });
   });
+  const followsSystem = document.querySelector<HTMLElement>('[data-driftless-theme-toggle]')?.dataset.mode === 'system';
   systemDark.addEventListener('change', () => {
-    if (!saved()) root.dataset.theme = systemDark.matches ? 'dark' : 'light';
+    if (followsSystem && !saved()) root.dataset.theme = systemDark.matches ? 'dark' : 'light';
   });
 </script>
 

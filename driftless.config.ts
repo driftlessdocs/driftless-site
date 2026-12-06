@@ -11,6 +11,7 @@ const config: DriftlessConfig = {
     accent: petrol,
     diagramAccent: petrol,
     background: { light: '#f6f7ee', dark: '#161e28' },
+    mode: 'light',
   },
 
   site: {

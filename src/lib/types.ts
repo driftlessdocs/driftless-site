@@ -95,6 +95,11 @@ export interface DriftlessConfig {
     diagramAccent?: ThemeColour;
     /** Page background. Panels and code blocks are mixed from it. Defaults to white and near-black. */
     background?: ThemeColour;
+    /**
+     * The colour theme for a reader who has not picked one with the toggle.
+     * "system" (default) follows the reader's system setting. "light" or "dark" ignores it.
+     */
+    mode?: 'system' | 'light' | 'dark';
   };
   site: {
     /** Product name, used in the footer and the Ask panel. */

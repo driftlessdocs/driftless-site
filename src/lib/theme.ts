@@ -73,3 +73,6 @@ function themeCss(): string {
 }
 
 export const css = themeCss();
+
+/** The theme for a reader with no saved choice: "system", "light" or "dark". */
+export const mode = config.theme?.mode ?? 'system';

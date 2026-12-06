@@ -8,7 +8,7 @@ import '../styles/base.css';
 import '../styles/media.css';
 import { site } from '../lib/nav';
 import AgentLinks from '../components/AgentLinks.astro';
-import { css as themeCss, fontFiles } from '../lib/theme';
+import { css as themeCss, fontFiles, mode as themeMode } from '../lib/theme';
 
 interface Props {
   title?: string;
@@ -27,12 +27,12 @@ const { title = site.docsTitle, description } = Astro.props;
     <AgentLinks />
     {fontFiles[0] && <link rel="preload" href={fontFiles[0].src} as="font" type={fontFiles[0].src.endsWith('.woff') ? 'font/woff' : 'font/woff2'} crossorigin />}
     {themeCss && <style is:inline set:html={themeCss} />}
-    <script is:inline>
+    <script is:inline define:vars={{ mode: themeMode }}>
       (function () {
         var d = document.documentElement, t = null;
         d.classList.add('js');
         try { t = localStorage.getItem('driftless-theme'); } catch (e) {}
-        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.theme = t || (mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode);
       })();
     </script>
   </head>
