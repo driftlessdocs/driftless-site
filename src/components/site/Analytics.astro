@@ -1,0 +1,81 @@
+---
+// driftlessdocs.com only, not part of the Driftless framework: Google Analytics, after consent.
+// Nothing loads from Google until a reader clicks Accept. The choice is saved in localStorage
+// (driftless-analytics), and any element with data-analytics-settings opens the banner again.
+// Production builds only, and only when GA_ID is set.
+const GA_ID = '';
+const enabled = import.meta.env.PROD && GA_ID !== '';
+---
+{enabled && (
+  <div class="consent" data-consent data-ga-id={GA_ID} role="dialog" aria-label="Analytics cookies" hidden>
+    <p>We use Google Analytics to see which pages people read. It sets cookies, and only loads if you accept.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-no" data-consent-choice="denied">Decline</button>
+      <button type="button" class="consent-yes" data-consent-choice="granted">Accept</button>
+    </div>
+  </div>
+)}
+
+<script>
+  const KEY = 'driftless-analytics';
+  const banner = document.querySelector<HTMLElement>('[data-consent]');
+  const id = banner?.dataset.gaId;
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage may be blocked */ } };
+
+  function load() {
+    if (!id || (window as any).gtag) return;
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.append(s);
+  }
+
+  // Remove the Google Analytics cookies (_ga, _ga_<id>) on this domain and its parent.
+  function clearCookies() {
+    const host = location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+    document.cookie.split(';').map((c) => c.trim().split('=')[0]).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      domains.forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`; });
+    });
+  }
+
+  if (banner && id) {
+    const choice = read();
+    if (choice === 'granted') load();
+    else if (!choice) banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) => b.addEventListener('click', () => {
+      const next = b.dataset.consentChoice!;
+      const was = read();
+      save(next);
+      banner.hidden = true;
+      if (next === 'granted') load();
+      else if (was === 'granted') { clearCookies(); location.reload(); }
+    }));
+    document.querySelectorAll('[data-analytics-settings]').forEach((el) => el.addEventListener('click', (e) => {
+      e.preventDefault();
+      banner.hidden = false;
+      banner.querySelector<HTMLButtonElement>('.consent-yes')?.focus();
+    }));
+  } else {
+    document.querySelectorAll<HTMLElement>('[data-analytics-settings]').forEach((el) => { el.hidden = true; });
+  }
+</script>
+
+<style>
+  .consent { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: flex; flex-direction: column; gap: 12px; width: min(380px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 14px; line-height: 20px; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; color: var(--text-2); }
+  .consent-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .consent button { height: 34px; padding: 0 14px; border-radius: var(--radius-sm); font: inherit; font-weight: 500; cursor: pointer; }
+  .consent-no { border: 1px solid var(--border); background: none; color: var(--text); }
+  .consent-no:hover { background: var(--surface-3); }
+  .consent-yes { border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary, #fff); }
+  .consent-yes:hover { background: var(--primary-hover, var(--primary)); }
+</style>

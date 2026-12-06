@@ -8,6 +8,7 @@ import '../styles/base.css';
 import '../styles/media.css';
 import { site } from '../lib/nav';
 import AgentLinks from '../components/AgentLinks.astro';
+import Analytics from '../components/site/Analytics.astro';
 import { css as themeCss, fontFiles, mode as themeMode } from '../lib/theme';
 
 interface Props {
@@ -39,5 +40,6 @@ const { title = site.docsTitle, description } = Astro.props;
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
+    <Analytics />
   </body>
 </html>

@@ -10,6 +10,7 @@ import AskPanel from '../components/AskPanel.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import Icon from '../components/Icon.astro';
 import AgentLinks from '../components/AgentLinks.astro';
+import Analytics from '../components/site/Analytics.astro';
 import SiteLogo from '../components/SiteLogo.astro';
 import { firstPage, href, pages, site, tabs, type FlatPage } from '../lib/nav';
 import { css as themeCss, fontFiles, mode as themeMode } from '../lib/theme';
@@ -103,6 +104,7 @@ const eyebrow = page.section ?? page.group;
         <nav aria-label="Footer">
           {tabs.map((t) => <a href={href(firstPage(t).slug)}>{t.title}</a>)}
           {site.website && <a href={site.website}>Website</a>}
+          <a href="#" data-analytics-settings>Cookie settings</a>
         </nav>
         <small>© {new Date().getFullYear()} {site.copyright ?? site.name} · Built with <a href="https://github.com/MitchStares/driftless">Driftless</a></small>
       </footer>
@@ -110,5 +112,6 @@ const eyebrow = page.section ?? page.group;
     <AskPanel />
     <SearchDialog />
     <script src="../scripts/docs.ts"></script>
+    <Analytics />
   </body>
 </html>
