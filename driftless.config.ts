@@ -17,6 +17,7 @@ const config: DriftlessConfig = {
     name: 'Driftless',
     docsTitle: 'Driftless',
     url: 'https://driftlessdocs.com',
+    contentSignals: { search: true, 'ai-input': true, 'ai-train': true },
     website: 'https://github.com/MitchStares/driftless',
     cta: { label: 'GitHub', href: 'https://github.com/MitchStares/driftless' },
     // The Margin mark in the accent, then the site name as the wordmark in Geist 600 (brand guidelines).
