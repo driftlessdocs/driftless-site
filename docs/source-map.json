@@ -54,7 +54,9 @@
         "PRIVACY.md",
         "templates/github/docs-check.yml",
         "templates/github/docs-impact.yml",
-        "templates/github/drift.yml"
+        "templates/github/drift.yml",
+        "src/routes/robots.txt.ts",
+        "src/routes/sitemap.xml.ts"
       ],
       "visuals": [
         "diagram: docs-hosting"
@@ -81,7 +83,8 @@
       "sources": [
         "scripts/build-diagrams.mjs",
         "src/components/mdx/Diagram.astro",
-        "plugin/skills/docs-diagram/SKILL.md"
+        "plugin/skills/docs-diagram/SKILL.md",
+        "scripts/check-diagrams.mjs"
       ],
       "visuals": [
         "diagram: docs-loop"
@@ -102,7 +105,8 @@
       "sources": [
         "plugin/skills/docs-update/SKILL.md",
         "templates/github/docs-impact.yml",
-        "templates/github/docs-check.yml"
+        "templates/github/docs-check.yml",
+        "templates/github/drift.yml"
       ],
       "visuals": [
         "diagram: linked-prs"
@@ -128,7 +132,8 @@
         "src/components/AskPanel.astro",
         "src/pages/search.json.ts",
         "src/pages/llms.txt.ts",
-        "src/pages/llms-full.txt.ts"
+        "src/pages/llms-full.txt.ts",
+        "src/components/AgentLinks.astro"
       ],
       "visuals": []
     }

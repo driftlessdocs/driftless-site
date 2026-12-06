@@ -37,6 +37,22 @@ Diagrams are native draw.io files, drawn with the [drawio-design](https://github
 
 Open `docs/diagrams/<name>.drawio` in draw.io or diagrams.net, or ask Claude Code to edit the XML in place. Do not run the script in `docs/diagrams/src` again: it would overwrite manual edits. Then run `check_drawio.py` and `npm run diagrams -- <name>`.
 
+## Check a diagram change
+
+```bash
+npm run check:diagrams -- --base origin/main
+```
+
+The check reads git only. For each diagram that the change touches, it fails in these cases:
+
+| Problem | Cause |
+|---|---|
+| Half or more of the old cells are gone | The file was generated again, so manual edits can be lost. Edit it in place. |
+| The `.drawio` file changed and the `.svg` did not | The export is out of date. Run `npm run diagrams -- <name>`. |
+| The `.svg` loads something from another host | Export it again. The export removes font links. |
+
+The pull request workflows run this check on every change. Refer to [Linked pull requests](/linked-prs).
+
 ## How the theme works
 
 1. You draw with colours from the palette in `driftless.config.ts`. The default palette matches drawio-design's default skin.

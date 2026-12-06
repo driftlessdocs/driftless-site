@@ -62,6 +62,16 @@ These components work in every `.mdx` page without an import.
 
 <Update label="v1.2.0" title="A release">One line for each change.</Update>
 
+## Confirm
+
+Marks a statement that the agent could not tie to the code. The site highlights the statement until a reviewer checks it and removes the marker. Readers see the reason when they hover over it.
+
+```mdx
+Uploads can be up to <Confirm reason="Check the storage limit in the deployment">100 MB</Confirm>.
+```
+
+`npm run check:drift` lists every page that still has a marker. Refer to [Linked pull requests](/linked-prs#statements-the-agent-could-not-check).
+
 ## Diagram, Screenshot and Clip
 
 ```mdx

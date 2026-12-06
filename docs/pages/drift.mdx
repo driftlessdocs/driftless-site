@@ -50,9 +50,13 @@ Add `-- --issue` to keep one "Docs drift" GitHub issue up to date. The workflow 
 | Option | What it does |
 |---|---|
 | `--json` | Prints the result as JSON, for other tools and CI steps. It includes the `layout`. |
-| `--fail` | Exits with code 1 if a page needs review or a `verified` commit is not in the product repo. |
+| `--fail` | Exits with code 1 if a page needs review, a page has a `<Confirm>` marker, or a `verified` commit is not in the product repo. |
 | `--no-fetch` | Uses the product checkout as it is, with no `git fetch`. |
 | `--issue` | Keeps the "Docs drift" issue up to date. This works only in drift mode. |
+
+### Statements to confirm
+
+The check also lists every page that has a `<Confirm>` marker: a statement that the agent could not tie to the code. It lists them in both modes, and in the drift issue. Refer to [Linked pull requests](/linked-prs#statements-the-agent-could-not-check).
 
 ## Check one change
 
@@ -76,7 +80,7 @@ The check compares file paths. A changed source file means that a page can be ou
 ## Fix drift
 
 - For each product change, run `/docs-update`. In-app, it adds the docs change to the feature pull request. With a separate repo, it drafts a linked docs pull request. Refer to [Linked pull requests](/linked-prs).
-- With a separate repo, run `/docs-update finish <number>` after the merge. It updates `verified.commit`.
+- With a separate repo, run `/docs-update finish <number>` after the merge. It updates `verified.commit`. While a changed page has a `<Confirm>` marker, the docs pull request stays in draft.
 - Each week, run `/docs-update sweep` to fix the pages in the drift issue.
 
 These steps are advisory. A missing docs change blocks a merge only if you turn that on in the workflow.

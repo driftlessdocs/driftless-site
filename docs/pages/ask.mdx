@@ -17,6 +17,8 @@ The build also writes files that AI tools can read:
 | `/llms-full.txt` | Every written page as Markdown, in one file |
 | `/<slug>.md` | One page as plain Markdown |
 
+Each page links these files in its head, so agents find them from any page. Set `site.summary` in `driftless.config.ts` to start `llms.txt` with a short summary. Tell agents where to start, for example `To set up X, start at /setup.md`.
+
 Each page also has **Copy page**, which copies it as Markdown.
 
 ## Ask

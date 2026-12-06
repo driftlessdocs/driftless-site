@@ -15,7 +15,7 @@ description: Publish the docs on a static host, or run them in a small container
 | Azure Static Web Apps | `npm run build` | `dist` |
 | GitHub Pages | `npm run build` | `dist` (with a custom domain) |
 
-Set the Node version to 24 on the host. Set `SITE_URL` to the public address of the site. For an in-app site, set the root directory, or base directory, to the site folder, such as `docs-site`. The host then reads the output folder from inside it.
+Set the Node version to 24 on the host. Set `site.url` in `driftless.config.ts` to the public address of the site, or set `SITE_URL` on the host. For an in-app site, set the root directory, or base directory, to the site folder, such as `docs-site`. The host then reads the output folder from inside it.
 
 Driftless needs no account with any host. These hosts are examples only.
 
@@ -57,7 +57,7 @@ The container serves files to anyone who can reach it. It has no sign-in of its 
 |---|---|
 | `DRIFTLESS_ROOT` | Build another site in the repo, such as `examples/open-webui` |
 | `DRIFTLESS_INTERNAL=1` | Include [internal tabs](/write-a-page#internal-pages), for a docs team's own copy |
-| `SITE_URL` | The address the docs are served at |
+| `SITE_URL` | The address the docs are served at. It overrides `site.url`. |
 
 ## Checks on each pull request
 
@@ -65,10 +65,29 @@ Each layout has a workflow template in `node_modules/driftless-docs/templates/gi
 
 | Layout | Workflow | What it does |
 |---|---|---|
-| In-app | `docs-check.yml` in the app repo | Lists the pages that each pull request affects. When the pull request changes docs, it builds the site and attaches `dist` to the run, so reviewers can open the built pages. |
-| Separate | `docs-impact.yml` in the product repo, `drift.yml` in the docs repo | Lists the pages that each product pull request affects, and checks every page each week. |
+| In-app | `docs-check.yml` in the app repo | Lists the pages that each pull request affects. When the pull request changes docs, it builds the site and attaches `dist` to the run, so reviewers can open the built pages. It also checks changed diagrams. |
+| Separate | `docs-impact.yml` in the product repo, `drift.yml` in the docs repo | Lists the pages that each product pull request affects, and reads its `Docs:` line. Builds each docs pull request and attaches `dist`. Checks every page each week. |
 
 A build artifact works on every host. If your host makes preview deployments for pull requests, you can use those too. Refer to [Linked pull requests](/linked-prs#check-each-pull-request-automatically).
+
+## Search engines and agents
+
+The build writes two files for crawlers:
+
+| File | What it holds |
+|---|---|
+| `/robots.txt` | `Allow: /` for every crawler, and the sitemap address |
+| `/sitemap.xml` | The landing page, if any, and every docs page |
+
+Both need the site address, from `site.url` or `SITE_URL`. Without it, the sitemap is empty and `robots.txt` has no `Sitemap:` line.
+
+To state how AI tools can use the content, set `site.contentSignals`. `robots.txt` then has a `Content-Signal` line, as described at contentsignals.org. A use that you leave out has no stated preference.
+
+```ts
+contentSignals: { search: true, 'ai-input': true, 'ai-train': false },
+```
+
+To use your own rules, put your own `robots.txt` or `sitemap.xml` in `public/`. The build then uses your file instead.
 
 ## Privacy
 

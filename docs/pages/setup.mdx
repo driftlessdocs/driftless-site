@@ -48,7 +48,7 @@ The drift checks and the skills find the layout from git, so the two need no dif
     In-app, `init` also writes `.driftless.json` at the app repo root. It tells the skills where the docs are.
   </Step>
   <Step title="Name the site">
-    In `driftless.config.ts`, set `site.name`, `site.docsTitle`, `site.website` and `site.home`. Remove `site.cta` to hide the header button.
+    In `driftless.config.ts`, set `site.name`, `site.docsTitle`, `site.website` and `site.home`. Remove `site.cta` to hide the header button. When you know the site's address, set `site.url`. It gives the sitemap full URLs.
   </Step>
   <Step title="Add your logo">
     Put a light and a dark logo in `public/brand`. Set `site.logo` to their paths. Without a logo, the header shows the site name.

@@ -10,9 +10,9 @@ How the docs change travels depends on the layout:
 | | In-app | Separate |
 |---|---|---|
 | Where the docs change goes | The same branch and pull request as the code | A linked pull request in the docs repo |
-| When the agent runs `/docs-update` | Before it opens the feature pull request | When the product pull request is ready for review |
+| When the agent runs `/docs-update` | Before it opens the feature pull request | In the same session, before or after it opens the product pull request |
 | After the merge | Nothing to do. The merge covers both. | `/docs-update finish` completes the docs pull request |
-| Workflow | `docs-check.yml` in the app repo | `docs-impact.yml` in the product repo |
+| Workflow | `docs-check.yml` in the app repo | `docs-impact.yml` in the product repo, and `drift.yml` in the docs repo |
 
 ## What needs docs
 
@@ -26,6 +26,16 @@ How the docs change travels depends on the layout:
 | A refactor, tests, or an internal fix with no visible effect | Not needed |
 
 If you are unsure, draft the docs. A small docs change costs less than a wrong page.
+
+## Statements the agent could not check
+
+The agent documents only what the code does. Sometimes it cannot tie a statement to the code, for example a limit that a cloud service sets. Then it wraps the statement in a `<Confirm>` marker with the thing to check:
+
+```mdx
+Uploads can be up to <Confirm reason="Check the storage limit in the deployment">100 MB</Confirm>.
+```
+
+The site highlights the statement. `npm run check:drift` lists every page that still has a marker, and the pull request checks list them too. A reviewer checks each statement, then removes the marker. Refer to [Components](/components#confirm).
 
 ## In-app: docs in the same pull request
 
@@ -41,6 +51,8 @@ If you are unsure, draft the docs. A small docs change costs less than a wrong p
   </Step>
   <Step title="Review and merge">
     Reviewers read the docs change in the same diff. `docs-check.yml` attaches the built site to the run. The merge needs no extra step.
+
+    If the agent runs `/docs-update` again on the same branch, it adds a new docs commit at the end, so that the docs commit stays last.
   </Step>
 </Steps>
 
@@ -51,23 +63,28 @@ The commit that changes a page counts as its check, so in-app pages need no `ver
 1. Copy `node_modules/driftless-docs/templates/github/docs-check.yml` to `.github/workflows/docs-check.yml` in the app repo.
 2. Set `SITE_DIR` in the file to the site folder, such as `docs-site`.
 
-On each pull request, the workflow lists the pages whose sources changed while the page did not. It keeps one comment on the pull request up to date. When the pull request changes docs, it builds the site and attaches `dist` as an artifact for 14 days. Reviewers download it and open `index.html`, or serve it with any static server.
+On each pull request, the workflow does these things:
 
-The check is advisory. To make it block a merge, set `REQUIRE_DOCS` to `'true'` and make the check required in the branch rules. A `Docs: not needed (<reason>)` line in the pull request body then lets the check pass. The workflow needs no secrets, because the docs and the code are in one repo.
+- It lists the pages whose sources changed while the page did not, and keeps one comment on the pull request up to date.
+- It lists the pages that still have a `<Confirm>` marker.
+- When the pull request changes docs, it builds the site and attaches `dist` as an artifact for 14 days. Reviewers download it and open `index.html`, or serve it with any static server.
+- It checks each changed diagram. It fails if the diagram looks regenerated, or if its SVG was not exported again. Refer to [Diagrams](/diagrams#check-a-diagram-change).
+
+The page check is advisory. To make it block a merge, set `REQUIRE_DOCS` to `'true'` and make the check required in the branch rules. Then the check fails when a page needs an update, unless the pull request body has a `Docs: not needed (<reason>)` line. It also fails while a `<Confirm>` marker remains. The workflow needs no secrets, because the docs and the code are in one repo.
 
 ## Separate: a linked docs pull request
 
 <Diagram name="linked-prs" alt="A product pull request is ready, and someone runs /docs-update. It reads the diff and asks if a user or operator can see the change. If not, the product pull request records Docs: not needed with a reason. If so, a docs pull request is drafted and linked both ways. After the product pull request merges, /docs-update finish completes the docs pull request." caption="The linked pull request flow, with a separate docs repo" />
 
 <Steps>
-  <Step title="Open the product pull request">
-    Add a `Docs:` line to the product repo's pull request template, so that every pull request has one. Leave it empty.
+  <Step title="Build the feature">
+    Work on the feature branch in the product repo as usual. Add a `Docs:` line to the product repo's pull request template, so that every pull request has one.
   </Step>
   <Step title="Run /docs-update">
-    Run it when the pull request is ready for review. The skill reads the diff, matches the changed files against `docs/source-map.json`, and decides.
+    Run it in the same session, before or after you open the product pull request. The skill reads the diff, matches the changed files against `docs/source-map.json`, and decides.
   </Step>
   <Step title="Review the result">
-    Either the `Docs:` line says `not needed` with a reason, or it links a draft docs pull request on the branch `product/pr-<number>`. The draft lists the screenshots and clips to capture again.
+    Either the `Docs:` line says `not needed` with a reason, or it links a draft docs pull request: `Docs: <docs repo>#<number>`. The docs pull request links the product change back. It lists the screenshots and clips to capture again, and any `<Confirm>` markers.
   </Step>
   <Step title="Merge the product pull request">
     Review and merge it as usual.
@@ -76,6 +93,14 @@ The check is advisory. To make it block a merge, set `REQUIRE_DOCS` to `'true'` 
     It sets `verified` on each changed page to the merge commit, builds the site, and marks the docs pull request ready. Capture images again first if the draft listed any.
   </Step>
 </Steps>
+
+### The docs branch
+
+The name of the docs branch comes from the product branch: `docs/<product repo name>/<product branch>`. So it exists before the product pull request does, and each run of `/docs-update` updates the same docs pull request.
+
+Each commit that the agent makes has a `Docs-update: <product repo>@<product branch>` trailer. If the last commit on the branch has no trailer, a person changed the branch. Then the agent does not change it. It comments on the docs pull request with what it would change. The agent never force-pushes.
+
+Older docs pull requests use the branch `product/pr-<number>`. The skill still finds and updates them.
 
 ### Tell the skill where the docs are
 
@@ -97,13 +122,31 @@ This feature is in beta. A workflow in the product repo can list the docs pages 
 
 On each pull request, the workflow compares the pull request with its base branch. It writes the list of affected pages to the job summary and keeps one comment on the pull request up to date. If the pull request affects no page, it adds no comment.
 
-The check is advisory. To make it block a merge, set `FAIL_ON_IMPACT` to `'true'` and make the check required in the branch rules. Do this only after the source map is complete, or the check flags pages that do not need a change.
+It also reads the `Docs:` line in the pull request body:
+
+| `Docs:` line | Result |
+|---|---|
+| `Docs: <docs repo>#<number>` | The comment shows the state of the linked docs pull request. The docs pull request must be in `DOCS_REPO`, and it must not be closed without a merge. |
+| `Docs: not needed (<reason>)` | No docs change |
+| No line | The comment asks for one, if the pull request affects a page |
+
+The workflow runs again when the pull request body changes. The check is advisory. To make it block a merge, set `REQUIRE_DOCS` to `'true'` and make the check required in the branch rules. Then it fails when the pull request affects a page and has neither a linked docs pull request nor a `not needed` line. Turn it on only after the source map is complete, or the check flags pages that do not need a change.
+
+### Check each docs pull request
+
+Copy `templates/github/drift.yml` to `.github/workflows/drift.yml` in the docs repo. On each docs pull request, it does these things:
+
+- It checks the source map against the product repo, builds the site, and attaches `dist` as an artifact for 14 days.
+- It lists the changed pages that still have a `<Confirm>` marker.
+- It checks each changed diagram, as `docs-check.yml` does.
+
+If the product repo is private, add a `PRODUCT_REPO_TOKEN` secret to the docs repo. Use a fine-grained token with read access to the product repo contents. The same workflow runs the weekly drift check.
 
 ## Forks and secrets
 
-Both workflows use the `pull_request` trigger, so a pull request from a fork gets a read-only token and no secrets. On a fork, the comment step can fail, but the job summary still has the result.
+All the workflows use the `pull_request` trigger, so a pull request from a fork gets a read-only token and no secrets. On a fork, the comment step can fail, but the job summary still has the result.
 
-`docs-check.yml` builds the pull request's code, like any CI job. `docs-impact.yml` runs no code from the pull request. It only compares files.
+`docs-check.yml` and `drift.yml` build the pull request's code, like any CI job. `docs-impact.yml` runs no code from the pull request. It only compares files and reads the pull request body.
 
 ## Catch what slips through
 
