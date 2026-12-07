@@ -11,6 +11,7 @@ import SearchDialog from '../components/SearchDialog.astro';
 import Icon from '../components/Icon.astro';
 import AgentLinks from '../components/AgentLinks.astro';
 import Analytics from '../components/site/Analytics.astro';
+import SiteMeta from '../components/site/SiteMeta.astro';
 import SiteLogo from '../components/SiteLogo.astro';
 import { firstPage, href, pages, site, tabs, type FlatPage } from '../lib/nav';
 import { css as themeCss, fontFiles, mode as themeMode } from '../lib/theme';
@@ -38,6 +39,7 @@ const eyebrow = page.section ?? page.group;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${title} | ${site.docsTitle}`}</title>
     <meta name="description" content={description} />
+    <SiteMeta title={`${title} | ${site.docsTitle}`} description={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <AgentLinks markdown={`${href(page.slug)}.md`} />
     {fontFiles[0] && <link rel="preload" href={fontFiles[0].src} as="font" type={fontFiles[0].src.endsWith('.woff') ? 'font/woff' : 'font/woff2'} crossorigin />}

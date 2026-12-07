@@ -1,0 +1,52 @@
+---
+// driftlessdocs.com only, not part of the Driftless framework: link previews and structured data.
+// Open Graph and Twitter tags on every page, so shared links show a title, a summary and /og.png.
+// JSON-LD on two pages: SoftwareApplication on the home page, FAQPage on /pricing.
+import { repo } from '../../../landing/site';
+import { faqs } from '../../../landing/pricing';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const origin = Astro.site ?? new URL('https://driftlessdocs.com');
+const url = new URL(Astro.url.pathname, origin).href;
+const image = new URL('/og.png', origin).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const ld =
+  path === '/'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Driftless',
+        description,
+        url: origin.href,
+        image,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Any',
+        license: 'https://opensource.org/licenses/MIT',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        sameAs: [repo],
+      }
+    : path === '/pricing'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }
+      : null;
+---
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driftless" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Driftless: docs that stay in step with your code. A pull request updates a page, a diagram and a screenshot." />
+<meta name="twitter:card" content="summary_large_image" />
+{ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
