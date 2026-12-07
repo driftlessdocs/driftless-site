@@ -5,7 +5,7 @@ import { href, pages, site as settings } from '../lib/nav';
 // A sitemap needs full URLs, so it lists nothing until the site URL is set (SITE_URL or site.url).
 export const GET: APIRoute = ({ site }) => {
   // driftlessdocs.com: the site pages outside the docs nav are listed too.
-  const extra = ['/pricing', '/privacy'];
+  const extra = ['/pricing/', '/privacy/'];
   const paths = [...(settings.landing ? ['/'] : []), ...pages.map((p) => href(p.slug)), ...extra];
   const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const urls = site ? paths.map((p) => `  <url><loc>${escape(new URL(p, site).href)}</loc></url>`) : [];
