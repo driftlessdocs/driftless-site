@@ -8,7 +8,7 @@ const enabled = import.meta.env.PROD && GA_ID !== '';
 ---
 {enabled && (
   <div class="consent" data-consent data-ga-id={GA_ID} role="dialog" aria-label="Analytics cookies" hidden>
-    <p>We use Google Analytics to see which pages people read. It sets cookies, and only loads if you accept.</p>
+    <p>We use Google Analytics to see which pages people read. It sets cookies, and only loads if you accept. <a href="/privacy">Privacy</a></p>
     <div class="consent-actions">
       <button type="button" class="consent-no" data-consent-choice="denied">Decline</button>
       <button type="button" class="consent-yes" data-consent-choice="granted">Accept</button>
@@ -72,6 +72,7 @@ const enabled = import.meta.env.PROD && GA_ID !== '';
   .consent { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: flex; flex-direction: column; gap: 12px; width: min(380px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 14px; line-height: 20px; }
   .consent[hidden] { display: none; }
   .consent p { margin: 0; color: var(--text-2); }
+  .consent a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
   .consent-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .consent button { height: 34px; padding: 0 14px; border-radius: var(--radius-sm); font: inherit; font-weight: 500; cursor: pointer; }
   .consent-no { border: 1px solid var(--border); background: none; color: var(--text); }

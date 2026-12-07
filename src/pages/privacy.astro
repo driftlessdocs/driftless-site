@@ -1,0 +1,88 @@
+---
+// driftlessdocs.com only, not part of the Driftless framework: the privacy note for this website.
+// Keep it in step with src/components/site/Analytics.astro.
+import LandingLayout from '../layouts/LandingLayout.astro';
+
+const repo = 'https://github.com/MitchStares/driftless';
+---
+<LandingLayout title="Privacy | Driftless" description="What driftlessdocs.com collects, and how to change your choice.">
+  <header class="pv-top">
+    <a class="pv-brand" href="/">
+      <svg width="17" height="18" viewBox="0 0 24 26" aria-hidden="true"><path d="M0 0H3V26H0Z M6 0H11C19 0 24 5.6 24 13C24 20.4 19 26 11 26H6V20H11C15.5 20 18 17.2 18 13C18 8.8 15.5 6 11 6H6Z" fill="var(--primary)" fill-rule="evenodd"></path></svg>
+      Driftless
+    </a>
+  </header>
+
+  <main id="content" class="pv">
+    <h1>Privacy</h1>
+    <p class="pv-lead">This note is about the website driftlessdocs.com. Last updated 7 December 2026.</p>
+
+    <p>
+      The Driftless framework is a different thing. It collects no data, and sites that you build with it collect
+      nothing unless you add a tool yourself. See <a href={`${repo}/blob/main/PRIVACY.md`}>PRIVACY.md</a> for the framework.
+    </p>
+
+    <h2>Google Analytics</h2>
+    <p>
+      This website uses Google Analytics to count visits and see which pages people read. It loads only if you click
+      Accept in the cookie banner. If you click Decline, or make no choice, nothing loads from Google.
+    </p>
+    <p>If you accept, Google Analytics collects:</p>
+    <ul>
+      <li>The pages that you open, and the page or site that sent you here.</li>
+      <li>Your approximate location, such as your country and city.</li>
+      <li>Your device type, operating system, browser and screen size.</li>
+      <li>A random ID, so that more than one visit from the same browser counts as one visitor.</li>
+    </ul>
+    <p>
+      It sets two cookies on this domain: <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>. They expire after two
+      years. Google processes the data for us. Read how Google uses it in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.
+    </p>
+    <p>
+      We use the reports only to improve the docs and the website. We do not sell the data, and we do not use it to
+      identify you.
+    </p>
+    <p>
+      <button type="button" class="pv-button" data-analytics-settings>Change your choice</button>
+      If you remove your consent, the page deletes the Google Analytics cookies and reloads.
+    </p>
+
+    <h2>What your browser keeps</h2>
+    <p>The website saves two settings in your browser's local storage. It does not send them anywhere.</p>
+    <ul>
+      <li><code>driftless-theme</code>: light or dark mode, if you used the theme button.</li>
+      <li><code>driftless-analytics</code>: your choice in the cookie banner.</li>
+    </ul>
+
+    <h2>Search and Ask</h2>
+    <p>
+      Search runs in your browser on an index that this website serves. Ask on this website shows sample answers
+      only. Neither sends what you type to another service.
+    </p>
+
+    <h2>Hosting</h2>
+    <p>
+      Cloudflare hosts this website. It processes request data, such as your IP address and browser type, to
+      deliver the pages and protect the website. It also keeps traffic statistics. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
+    </p>
+
+    <h2>Questions</h2>
+    <p>Open an issue in the <a href={`${repo}/issues`}>Driftless repository</a>.</p>
+  </main>
+</LandingLayout>
+
+<style>
+  .pv-top { max-width: 720px; margin: 0 auto; padding: 24px 16px 0; }
+  .pv-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 17px; text-decoration: none; }
+  .pv { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; color: var(--text-2); font-size: 16px; line-height: 26px; }
+  .pv h1 { margin: 0 0 8px; color: var(--text); font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; }
+  .pv h2 { margin: 40px 0 8px; color: var(--text); font-size: 22px; line-height: 30px; font-weight: 600; }
+  .pv-lead { margin: 0 0 24px; color: var(--text-3); }
+  .pv p { margin: 0 0 14px; }
+  .pv ul { margin: 0 0 14px; padding-left: 22px; list-style: disc; }
+  .pv li + li { margin-top: 4px; }
+  .pv a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+  .pv code { padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font-family: var(--mono); font-size: 14px; }
+  .pv-button { margin-right: 8px; height: 34px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .pv-button:hover { background: var(--surface-3); }
+</style>
