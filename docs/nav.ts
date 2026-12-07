@@ -10,7 +10,7 @@ export const tabs: NavTab[] = [
       {
         title: 'Get started',
         items: [
-          { title: 'Introduction', slug: 'introduction', icon: 'compass', description: 'What Driftless is, and how it keeps docs in step with code.' },
+          { title: 'Introduction', slug: 'introduction', icon: 'compass', description: 'What Driftless is, and how it keeps docs up to date with the code.' },
           { title: 'For coding agents', slug: 'agents', icon: 'bot', description: 'The repo, the commands and the setup steps, for an agent that sets up Driftless.' },
           { title: 'Set up your site', slug: 'setup', icon: 'settings', description: 'Name, logo, theme and the product repo.' },
           { title: 'Agent skills', slug: 'skills', icon: 'sparkles', description: 'Install the skills in Claude Code, Codex or another agent.' },
