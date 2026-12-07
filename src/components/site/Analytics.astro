@@ -2,9 +2,8 @@
 // driftlessdocs.com only, not part of the Driftless framework: Google Analytics, after consent.
 // Nothing loads from Google until a reader clicks Accept. The choice is saved in localStorage
 // (driftless-analytics), and any element with data-analytics-settings opens the banner again.
-// Production builds only, and only when GA_ID is set.
-const GA_ID = '';
-const enabled = import.meta.env.PROD && GA_ID !== '';
+// Production builds only, and only when GA_ID is set in ./analytics.ts.
+import { GA_ID, gaEnabled as enabled } from './analytics';
 ---
 {enabled && (
   <div class="consent" data-consent data-ga-id={GA_ID} role="dialog" aria-label="Analytics cookies" hidden>
