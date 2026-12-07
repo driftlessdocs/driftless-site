@@ -1,0 +1,32 @@
+---
+// The rollout-help box on the pricing page. Paid help is separate from the code, which stays free.
+import { contactEmail, contactHref } from './site';
+---
+<section class="svc" id="help" aria-labelledby="svc-title">
+  <div class="svc-copy">
+    <p class="svc-eyebrow">Services</p>
+    <h2 id="svc-title">Rolling it out across an existing product?</h2>
+    <p>I can help with deployment and integration. That includes the source map for your repos, the checks in your CI, a deploy to your host, and the first pages with your team.</p>
+    <p class="svc-fine">This is paid work, separate from the code. Driftless stays free and MIT licensed if you never contact me.</p>
+  </div>
+  <div class="svc-action">
+    <a class="btn btn-primary btn-lg" href={contactHref}>Email me <span aria-hidden="true">→</span></a>
+    <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+  </div>
+</section>
+
+<style>
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 40px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+  .svc-copy { display: flex; flex-direction: column; gap: 10px; max-width: 40em; }
+  .svc-copy p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .svc-eyebrow { font-family: var(--mono); font-size: 12.5px !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--selected-text) !important; }
+  .svc h2 { margin: 0; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+  .svc-copy .svc-fine { font-size: 14.5px; color: var(--text-3); }
+  .svc-action { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .svc-action p { margin: 0; font-size: 13.5px; color: var(--text-3); }
+  .svc-action p a { color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .svc { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+    .svc-action { align-items: flex-start; }
+  }
+</style>

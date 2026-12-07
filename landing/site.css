@@ -1,0 +1,49 @@
+/* Shared by the driftlessdocs.com landing page and the other site pages (pricing): the header,
+   the footer and the buttons. Colours come from the theme tokens. */
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
+a { color: inherit; }
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; color: var(--text); }
+.brand .mark { flex: none; }
+.foot-brand .brand { gap: 7px; font-size: 16px; }
+.nav-links { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
+.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text-2); }
+.nav-links a:not(.btn):hover { color: var(--text); }
+.nav-links .btn { margin-left: 6px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 500; font-size: 14.5px; white-space: nowrap; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.btn-lg { min-height: 48px; padding: 0 22px; font-size: 16px; }
+.btn-dark { background: var(--text); color: var(--bg); }
+.btn-dark:hover { background: color-mix(in srgb, var(--text) 85%, var(--bg)); }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-soft { background: var(--surface-3); color: var(--text); }
+.btn-soft:hover { background: color-mix(in srgb, var(--surface-3) 80%, var(--text) 6%); }
+.foot { border-top: 1px solid var(--border); padding-block: 56px 32px; font-size: 14.5px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+.foot-grid > div { display: flex; flex-direction: column; gap: 10px; }
+.foot-grid h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.foot-grid a:not(.brand) { color: var(--text-2); }
+.foot-grid a:not(.brand):hover { color: var(--text); }
+.foot-brand p { margin: 0; max-width: 22em; color: var(--text-2); line-height: 1.55; }
+.foot-legal { margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: var(--text-3); font-size: 13.5px; }
+.foot-theme { display: inline-flex; align-items: center; gap: 4px; padding: 2px 2px 2px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .hide-sm { display: none !important; }
+  .nav-links a:not(.btn) { padding: 0 8px; }
+  .wrap { padding-inline: 20px; }
+  .foot { padding-block: 40px 24px; }
+  .foot-grid { gap: 24px 16px; }
+  .foot-brand p { display: none; }
+  .foot-grid > div { gap: 8px; }
+  .foot-legal { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

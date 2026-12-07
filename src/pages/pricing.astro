@@ -1,0 +1,156 @@
+---
+// driftlessdocs.com only, not part of the Driftless framework: the pricing page. There is no price.
+import LandingLayout from '../layouts/LandingLayout.astro';
+import SiteHeader from '../../landing/SiteHeader.astro';
+import SiteFooter from '../../landing/SiteFooter.astro';
+import Services from '../../landing/Services.astro';
+import { repo } from '../../landing/site';
+
+const plans = [
+  {
+    name: 'Hobby',
+    for: 'For one repo and a free evening.',
+    items: ['Docs pages, diagrams and screenshots', 'Drift checks', 'Your agent, your host', 'Unlimited pages'],
+  },
+  {
+    name: 'Pro',
+    for: 'For teams who want to say they are on Pro.',
+    badge: 'Most popular',
+    items: ['Everything in Hobby', 'The same features again', 'A plan name for your expense report', 'Unlimited pages, still'],
+  },
+  {
+    name: 'Enterprise',
+    for: 'For organisations with a procurement process.',
+    items: ['Everything in Pro', 'An MIT licence for legal to read', 'No seats to count', 'A very short negotiation'],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is the catch?',
+    a: 'There is no catch. Driftless is MIT licensed. Use it, change it, and ship it in a commercial product.',
+  },
+  {
+    q: 'What do I pay for, then?',
+    a: 'Your hosting and your coding agent. Driftless builds to static files, so any static host works. Your agent runs on your own plan or API key. Driftless never sees either bill.',
+  },
+  {
+    q: 'Is there a hosted version?',
+    a: 'Not today. You run everything in your own repo, with your own agent, on your own host.',
+  },
+  {
+    q: 'Will you add a paid tier later?',
+    a: 'There is no plan for one. Versions released under MIT stay under MIT.',
+  },
+  {
+    q: 'How do I pay you anyway?',
+    a: 'Try it on a repo that you know, and tell me where it gets stuck. A star on GitHub also helps.',
+  },
+];
+---
+<LandingLayout title="Pricing | Driftless" description="Driftless is $0 and MIT licensed. There is no paid tier, and no hosted offering today.">
+  <SiteHeader />
+
+  <main id="content">
+    <section class="wrap pr-hero">
+      <p class="pr-code"><span>404</span> Pricing not found</p>
+      <h1>We forgot to add a paid tier.</h1>
+      <p class="pr-lead">Driftless is $0 and MIT licensed. Use your own agent and host it wherever you like. You cover your own hosting and agent costs. There's no hosted offering today.</p>
+      <pre class="pr-term" aria-label="A joke HTTP response"><span class="pr-dim">$ curl -I https://driftlessdocs.com/pricing</span>
+HTTP/2 404
+x-price: 0.00
+x-licence: MIT
+x-upsell: not-found</pre>
+    </section>
+
+    <section class="wrap pr-plans" aria-label="Plans">
+      {plans.map((p) => (
+        <article class={p.badge ? 'plan is-featured' : 'plan'}>
+          <div class="plan-head">
+            <h2>{p.name}</h2>
+            {p.badge && <span class="plan-badge">{p.badge}</span>}
+          </div>
+          <p class="plan-for">{p.for}</p>
+          <p class="plan-price"><strong>$0</strong> <span>per month, per seat, per anything</span></p>
+          <a class={p.badge ? 'btn btn-primary' : 'btn btn-soft'} href="/#setup">Get started</a>
+          <ul>
+            {p.items.map((i) => <li>{i}</li>)}
+          </ul>
+        </article>
+      ))}
+    </section>
+    <p class="wrap pr-compare">Yes, the three plans are the same. We checked twice.</p>
+
+    <section class="wrap pr-faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <dl>
+        {faqs.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="pr-faq-actions">
+        <a class="btn btn-dark" href="/#setup">Get started</a>
+        <a class="btn btn-soft" href={repo}>Star on GitHub</a>
+      </div>
+    </section>
+
+    <div class="wrap pr-svc">
+      <Services />
+    </div>
+  </main>
+
+  <SiteFooter />
+</LandingLayout>
+
+<style>
+  .pr-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: 88px 56px; text-align: center; }
+  .pr-code { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 4px 14px 4px 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13.5px; color: var(--text-2); }
+  .pr-code span { padding: 2px 9px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+  h1 { margin: 0; max-width: 13em; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; font-weight: 600; letter-spacing: -0.04em; color: var(--text); }
+  .pr-lead { margin: 0; max-width: 36em; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+  .pr-term { margin: 12px 0 0; padding: 16px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); font-family: var(--mono); font-size: 13.5px; line-height: 1.75; text-align: left; color: var(--text); }
+  .pr-dim { color: var(--text-3); }
+
+  .pr-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+  .plan.is-featured { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); box-shadow: 0 0 0 4px var(--selected); }
+  .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--text); }
+  .plan-badge { padding: 3px 10px; border-radius: 999px; background: var(--selected); color: var(--selected-text); font-size: 12px; font-weight: 600; }
+  .plan-for { margin: 0; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .plan-price { margin: 4px 0 0; display: flex; flex-direction: column; gap: 2px; }
+  .plan-price strong { font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+  .plan-price span { font-size: 13.5px; color: var(--text-3); }
+  .plan .btn { justify-content: center; margin-top: 6px; }
+  .plan ul { margin: 6px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--text-2); }
+  .plan li { position: relative; padding-left: 24px; }
+  .plan li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(-45deg); }
+  .pr-compare { margin: 20px auto 0; text-align: center; font-size: 14px; color: var(--text-3); }
+
+  .pr-faq { max-width: 760px; padding-block: 96px 80px; }
+  .pr-faq h2, .pr-svc :global(h2) { letter-spacing: -0.02em; }
+  .pr-faq > h2 { margin: 0 0 24px; font-size: clamp(28px, 3.2vw, 38px); font-weight: 600; color: var(--text); }
+  .pr-faq dl { margin: 0; border-top: 1px solid var(--border); }
+  .pr-faq dl > div { padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .pr-faq dt { font-size: 17px; font-weight: 600; color: var(--text); }
+  .pr-faq dd { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .pr-faq-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+  .pr-svc { padding-bottom: 112px; }
+
+  @media (max-width: 860px) {
+    .pr-plans { grid-template-columns: 1fr; max-width: 520px; }
+    .plan-for { min-height: 0; }
+  }
+  @media (max-width: 640px) {
+    .pr-hero { padding-block: 40px 32px; gap: 16px; }
+    h1 { font-size: 36px; }
+    .pr-lead { font-size: 16px; }
+    .pr-term { font-size: 12px; padding: 14px 16px; max-width: 100%; overflow-x: auto; }
+    .pr-faq { padding-block: 64px 48px; }
+    .pr-svc { padding-bottom: 64px; }
+  }
+</style>

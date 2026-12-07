@@ -1,0 +1,22 @@
+---
+// The footer of the driftlessdocs.com pages.
+import './site.css';
+import ThemeToggle from '@driftless/components/ThemeToggle.astro';
+import { docsHomeHref } from '@driftless/lib/nav';
+import { repo, example } from './site';
+---
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/">
+        <svg class="mark" width="17" height="18" viewBox="0 0 24 26" aria-hidden="true"><path d="M0 0H3V26H0Z M6 0H11C19 0 24 5.6 24 13C24 20.4 19 26 11 26H6V20H11C15.5 20 18 17.2 18 13C18 8.8 15.5 6 11 6H6Z" fill="var(--primary)" fill-rule="evenodd"></path></svg>
+        Driftless
+      </a>
+      <p>Docs that stay in step with your code.</p>
+    </div>
+    <div><h3>Product</h3><a href={docsHomeHref}>Docs</a><a href="/agents">For coding agents</a><a href="/setup">Set up your site</a><a href="/deploy">Deploy</a></div>
+    <div><h3>Keep it current</h3><a href="/linked-prs">Linked pull requests</a><a href="/drift">Drift checks</a><a href="/diagrams">Diagrams</a><a href="/screenshots">Screenshots and clips</a></div>
+    <div><h3>Project</h3><a href={repo}>GitHub</a><a href={example}>Example site</a><a href="/pricing">Pricing</a><a href="/pricing#help">Rollout help</a><a href={`${repo}/blob/main/PRIVACY.md`}>Privacy</a><a href={`${repo}/blob/main/LICENSE`}>MIT licence</a></div>
+  </div>
+  <div class="wrap foot-legal"><span>© Driftless contributors. Built with Driftless.</span><span class="foot-theme">Theme <ThemeToggle /></span></div>
+</footer>
