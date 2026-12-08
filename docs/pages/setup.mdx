@@ -59,6 +59,9 @@ The drift checks and the skills find the layout from git, so the two need no dif
   <Step title="Connect the product repo">
     Set `product.repo`, `product.path` and `product.ref`. The drift checks and the agent skills read these. In-app, `init` already set `product.path` to the repo root.
   </Step>
+  <Step title="Check the edit link">
+    Each page ends with an "Edit this page" link. It opens the page's file in GitHub's web editor, in the `docsRepo` repo on the `main` branch. If your default branch has another name, set `editLink: { branch: '<name>' }`. If the docs repo is private, readers cannot open the link, so set `editLink: false`.
+  </Step>
 </Steps>
 
 ## Fonts and colours

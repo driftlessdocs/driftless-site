@@ -27,6 +27,7 @@
       "sources": [
         "driftless.config.ts",
         "src/lib/types.ts",
+        "src/lib/edit.ts",
         "src/lib/theme.ts",
         "astro.config.mjs",
         "bin/driftless-docs.mjs"
