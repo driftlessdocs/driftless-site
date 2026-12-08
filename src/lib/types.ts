@@ -49,6 +49,8 @@ export interface CaptureView {
   path: string;
   /** Capture only this element instead of the whole viewport. */
   selector?: string;
+  /** With `selector`: also keep this much of the screen around the element, in CSS pixels. */
+  padding?: number;
   /** Steps to run after the page loads and before the capture. `page` is a Playwright page. */
   prepare?: (page: any) => Promise<void>;
 }
@@ -59,6 +61,36 @@ export interface CaptureClip {
   path: string;
   /** The steps to record. Keep a clip under 10 seconds. */
   steps: (page: any) => Promise<void>;
+  /**
+   * Move in on each click and each burst of typing, follow the action, then move back out.
+   * It also draws a pointer and a ring at each click. Needs ffmpeg. Off by default.
+   */
+  zoom?: boolean | ClipZoom;
+}
+
+export interface ClipZoom {
+  /** The closest zoom, as a multiple of the full frame. Defaults to 1.8. */
+  scale?: number;
+  /** Space around the element in view, in CSS pixels. Defaults to 120. A large element gets less zoom. */
+  padding?: number;
+  /** Draw the pointer and the click ring. Defaults to true. */
+  cursor?: boolean;
+  /** Colour of the pointer and the click ring. Defaults to theme.accent, then the default accent. */
+  color?: string | ThemeColour;
+  /**
+   * Camera timing in seconds. Larger values make the camera slower and calmer.
+   * The camera can pan only as slowly as the pause between two actions allows.
+   */
+  timing?: {
+    /** Time to move in before the first action of a shot. Defaults to 1. */
+    lead?: number;
+    /** Longest time to pan from one control to the next. Defaults to 0.8. */
+    move?: number;
+    /** Time to stay on the last control before moving out. Defaults to 1.2. */
+    hold?: number;
+    /** Time to move back out to the full frame. Defaults to 1. */
+    out?: number;
+  };
 }
 
 /** A self-hosted font file in public/, for theme.fonts. */

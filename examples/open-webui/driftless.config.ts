@@ -78,7 +78,7 @@ const config: DriftlessConfig = {
       { name: 'functions', path: '/admin/functions' },
     ],
     clips: [
-      { name: 'start-a-chat', path: '/', steps: async (page) => {
+      { name: 'start-a-chat', path: '/', zoom: true, steps: async (page) => {
         await page.waitForTimeout(600);
         await page.getByRole('button', { name: /demo-assistant/ }).first().click();
         await page.waitForTimeout(500);

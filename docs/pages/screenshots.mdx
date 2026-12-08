@@ -42,6 +42,19 @@ Each view gives `public/product/<name>-light.webp` and `<name>-dark.webp`. The p
 <Screenshot name="home" alt="The home page with three projects." />
 ```
 
+### Focus on one part
+
+If a section is about one menu, dialog or panel, show that part, not the whole screen. Set `selector` to the part, and open it in `prepare`. Add `padding` to keep some of the screen around it, in CSS pixels:
+
+```ts
+{ name: 'model-menu', path: '/', selector: '[role=menu]', padding: 80,
+  prepare: async (page) => { await page.getByRole('button', { name: 'Model' }).click(); } },
+```
+
+With `padding`, the reader also sees where the part is, such as the button that opened the menu. Without it, the image is cut tight to the element. That suits a dialog, which makes sense alone.
+
+Use a full-screen view where a page introduces a screen. Use focused views in the sections that explain its parts.
+
 ## Clips
 
 A clip shows a short flow, such as a drag or a multi-step change. Write the steps with Playwright:
@@ -67,6 +80,34 @@ Clips need `ffmpeg` to trim the page load and to make GIFs.
 ```mdx
 <Clip name="create-item" alt="Creating an item called Quarterly report." />
 ```
+
+### Zoom
+
+A full-screen clip makes small clicks and typing hard to see. Add `zoom: true` to a clip, and the camera moves in on each click and each burst of typing. It follows the action, then moves back out. The clip also shows a pointer, and a ring at each click.
+
+```ts
+clips: [
+  { name: 'create-item', path: '/items', zoom: true, steps: async (page) => { /* same steps */ } },
+],
+```
+
+You do not change the steps. The script records which element gets each click and key press, and moves the camera to that element. If the next control is already in view, such as an item in a menu that just opened, the camera stays still.
+
+| Option | Default | Effect |
+|---|---|---|
+| `scale` | `1.8` | The closest zoom. |
+| `padding` | `120` | Space around the element in view, in CSS pixels. A large element gets less zoom. |
+| `cursor` | `true` | Set `false` to leave out the pointer and the click ring. |
+| `color` | `theme.accent` | Colour of the pointer and the click ring. A string, or `{ light, dark }`. |
+| `timing` | `{ lead: 1, move: 0.8, hold: 1.2, out: 1 }` | Camera timing in seconds. Larger values make the camera slower. |
+
+For example: `zoom: { scale: 1.5, timing: { hold: 1.8 } }`.
+
+The pointer and the click ring use your brand colour. The script takes `theme.accent` for each theme, so you do not need to set `color`.
+
+Use zoom for a clip that clicks small controls, opens a menu or types into a field. Do not use it when the change covers the whole screen, such as a page change.
+
+Zoom needs `ffmpeg`. The script records a zoomed clip at twice the size, so the close-up stays sharp. Without zoom, a clip records as before. The [chat page of the Open WebUI example](https://openwebui.driftlessdocs.com/use/chat/) has a zoomed clip.
 
 ## Rules
 
