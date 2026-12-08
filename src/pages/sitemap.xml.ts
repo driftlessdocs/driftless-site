@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { href, pages, site as settings } from '../lib/nav';
+import { mainSite } from '../components/site/analytics';
 
 // sitemap.xml (sitemaps.org protocol): the landing page, if any, and every published docs page.
 // A sitemap needs full URLs, so it lists nothing until the site URL is set (SITE_URL or site.url).
 export const GET: APIRoute = ({ site }) => {
-  // driftlessdocs.com: the site pages outside the docs nav are listed too.
-  const extra = ['/pricing/', '/privacy/'];
+  // driftlessdocs.com: the site pages outside the docs nav are listed too. Example sites do not have them.
+  const extra = mainSite ? ['/pricing/', '/privacy/'] : [];
   const paths = [...(settings.landing ? ['/'] : []), ...pages.map((p) => href(p.slug)), ...extra];
   const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const urls = site ? paths.map((p) => `  <url><loc>${escape(new URL(p, site).href)}</loc></url>`) : [];

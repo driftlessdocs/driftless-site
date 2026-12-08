@@ -51,12 +51,14 @@ export default defineConfig({
       },
     },
     {
-      // driftlessdocs.com only: the Agent Skills Discovery index of the Driftless skills in plugin/skills.
-      // Example sites in examples/ do not publish it.
-      name: 'driftless-agent-skills',
+      // driftlessdocs.com only: the pricing and privacy pages, and the Agent Skills Discovery index of the
+      // Driftless skills in plugin/skills. Example sites in examples/ do not publish them.
+      name: 'driftless-site-pages',
       hooks: {
         'astro:config:setup': ({ injectRoute }) => {
           if (root !== resolve('.')) return;
+          injectRoute({ pattern: '/pricing', entrypoint: './src/routes/pricing.astro' });
+          injectRoute({ pattern: '/privacy', entrypoint: './src/routes/privacy.astro' });
           injectRoute({ pattern: '/.well-known/agent-skills/index.json', entrypoint: './src/routes/agent-skills-index.json.ts' });
           injectRoute({ pattern: '/.well-known/agent-skills/[name]/SKILL.md', entrypoint: './src/routes/agent-skill.md.ts' });
         },

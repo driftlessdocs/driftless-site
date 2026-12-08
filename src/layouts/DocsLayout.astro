@@ -12,6 +12,7 @@ import Icon from '../components/Icon.astro';
 import AgentLinks from '../components/AgentLinks.astro';
 import Analytics from '../components/site/Analytics.astro';
 import SiteMeta from '../components/site/SiteMeta.astro';
+import { mainSite } from '../components/site/analytics';
 import SiteLogo from '../components/SiteLogo.astro';
 import { firstPage, href, mdHref, pages, site, tabs, type FlatPage } from '../lib/nav';
 import { css as themeCss, fontFiles, mode as themeMode } from '../lib/theme';
@@ -106,8 +107,8 @@ const eyebrow = page.section ?? page.group;
         <nav aria-label="Footer">
           {tabs.map((t) => <a href={href(firstPage(t).slug)}>{t.title}</a>)}
           {site.website && <a href={site.website}>Website</a>}
-          <a href="/privacy">Privacy</a>
-          <a href="#" data-analytics-settings>Cookie settings</a>
+          {mainSite && <a href="/privacy">Privacy</a>}
+          {mainSite && <a href="#" data-analytics-settings>Cookie settings</a>}
         </nav>
         <small>© {new Date().getFullYear()} {site.copyright ?? site.name} · Built with <a href="https://github.com/MitchStares/driftless">Driftless</a></small>
       </footer>
