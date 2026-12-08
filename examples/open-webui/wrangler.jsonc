@@ -1,0 +1,11 @@
+// Cloudflare Workers config for the Open WebUI example. It serves the static build in dist/; no Worker code runs.
+// Workers Builds, from the repo root: build command "npm run example:build",
+// deploy command "npx wrangler deploy -c examples/open-webui/wrangler.jsonc".
+{
+  "name": "driftless-openwebui",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

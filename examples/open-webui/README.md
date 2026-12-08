@@ -21,7 +21,7 @@ npm run example:dev      # http://127.0.0.1:4322
 npm run example:build    # static site in examples/open-webui/dist
 ```
 
-To deploy it on its own, use build command `npm run example:build` and output folder `examples/open-webui/dist`.
+It is live at https://openwebui.driftlessdocs.com. To deploy it on its own, use build command `npm run example:build` and output folder `examples/open-webui/dist`. On Cloudflare Workers, use deploy command `npx wrangler deploy -c examples/open-webui/wrangler.jsonc`.
 
 ## Capture the images again (maintainers only)
 

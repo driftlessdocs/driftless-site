@@ -10,6 +10,7 @@ const config: DriftlessConfig = {
   site: {
     name: 'Open WebUI',
     docsTitle: 'Open WebUI Docs (unofficial example)',
+    url: 'https://openwebui.driftlessdocs.com',
     website: 'https://github.com/open-webui/open-webui',
     cta: { label: 'Built with Driftless', href: 'https://github.com/MitchStares/driftless' },
     home: 'introduction',

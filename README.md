@@ -27,7 +27,7 @@ The product that these docs describe is the framework repo, `MitchStares/driftle
 
 Cloudflare Workers, from `wrangler.jsonc`: build command `npm run build`, deploy command `npx wrangler deploy`. Set the build variable `SITE_URL` to `https://driftlessdocs.com`.
 
-The example can be a second Worker from the same repo: build command `npm run example:build`, deploy command `npx wrangler deploy --assets ./examples/open-webui/dist --name <worker-name>`.
+The Open WebUI example is a second Worker from the same repo, at https://openwebui.driftlessdocs.com: build command `npm run example:build`, deploy command `npx wrangler deploy -c examples/open-webui/wrangler.jsonc`. Its site URL is in `examples/open-webui/driftless.config.ts`, so it needs no `SITE_URL` variable.
 
 ## Licence
 
