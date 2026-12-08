@@ -51,6 +51,9 @@ const config: DriftlessConfig = {
     ref: 'origin/main',
   },
   docsRepo: 'MitchStares/driftless',
+  // "Edit this page" is off while the driftless-site repo is private: the links would 404 for readers.
+  // To turn it on, make the repo public and set editLink: { repo: 'MitchStares/driftless-site' }.
+  editLink: false,
 
   capture: {
     appUrl: 'http://127.0.0.1:4322',
