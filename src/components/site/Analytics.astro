@@ -1,12 +1,12 @@
 ---
-// driftlessdocs.com only, not part of the Driftless framework: Google Analytics, after consent.
+// driftlessdocs.com only, not part of the Driftless framework: Google Tag Manager, which loads Google Analytics, after consent.
 // Nothing loads from Google until a reader clicks Accept. The choice is saved in localStorage
 // (driftless-analytics), and any element with data-analytics-settings opens the banner again.
-// Production builds only, and only when GA_ID is set in ./analytics.ts.
-import { GA_ID, gaEnabled as enabled } from './analytics';
+// Production builds only, and only when GTM_ID is set in ./analytics.ts.
+import { GTM_ID, gaEnabled as enabled } from './analytics';
 ---
 {enabled && (
-  <div class="consent" data-consent data-ga-id={GA_ID} role="dialog" aria-label="Analytics cookies" hidden>
+  <div class="consent" data-consent data-gtm-id={GTM_ID} role="dialog" aria-label="Analytics cookies" hidden>
     <p>We use Google Analytics to see which pages people read. It sets cookies, and only loads if you accept. <a href="/privacy">Privacy</a></p>
     <div class="consent-actions">
       <button type="button" class="consent-no" data-consent-choice="denied">Decline</button>
@@ -18,20 +18,19 @@ import { GA_ID, gaEnabled as enabled } from './analytics';
 <script>
   const KEY = 'driftless-analytics';
   const banner = document.querySelector<HTMLElement>('[data-consent]');
-  const id = banner?.dataset.gaId;
+  const id = banner?.dataset.gtmId;
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage may be blocked */ } };
 
   function load() {
-    if (!id || (window as any).gtag) return;
     const w = window as any;
+    if (!id || w.driftlessTagLoaded) return;
+    w.driftlessTagLoaded = true;
     w.dataLayer = w.dataLayer || [];
-    w.gtag = function () { w.dataLayer.push(arguments); };
-    w.gtag('js', new Date());
-    w.gtag('config', id);
+    w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
     s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
     document.head.append(s);
   }
 
