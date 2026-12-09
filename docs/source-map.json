@@ -1,5 +1,5 @@
 {
-  "$comment": "The Driftless files behind each page. product.repo is MitchStares/driftless, so these docs are drift-checked against the framework repo.",
+  "$comment": "The Driftless files behind each page. product.repo is driftlessdocs/driftless, so these docs are drift-checked against the framework repo.",
   "pages": {
     "introduction": {
       "type": "concept",

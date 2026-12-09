@@ -1,5 +1,5 @@
 // Links and contact details for the driftlessdocs.com pages (landing, pricing).
-export const repo = 'https://github.com/MitchStares/driftless';
+export const repo = 'https://github.com/driftlessdocs/driftless';
 // The Open WebUI example lives in this repo. Link it to its own host once it is deployed.
 export const example = 'https://openwebui.driftlessdocs.com/';
 // Where requests for rollout help go. The Services box and the landing page link to it.

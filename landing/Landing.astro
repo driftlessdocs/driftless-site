@@ -113,11 +113,11 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.com
         <button type="button" role="tab" class="agent" aria-selected="false" aria-controls="agent-codex" id="a-codex" tabindex="-1">Codex</button>
         <button type="button" role="tab" class="agent" aria-selected="false" aria-controls="agent-other" id="a-other" tabindex="-1">Any agent</button>
       </div>
-      <div class="agent-panel" role="tabpanel" id="agent-claude" aria-labelledby="a-claude"><pre><code>/plugin marketplace add MitchStares/driftless
+      <div class="agent-panel" role="tabpanel" id="agent-claude" aria-labelledby="a-claude"><pre><code>/plugin marketplace add driftlessdocs/driftless
 /plugin install driftless@driftless</code></pre></div>
-      <div class="agent-panel" role="tabpanel" id="agent-codex" aria-labelledby="a-codex" hidden><pre><code>codex plugin marketplace add MitchStares/driftless
+      <div class="agent-panel" role="tabpanel" id="agent-codex" aria-labelledby="a-codex" hidden><pre><code>codex plugin marketplace add driftlessdocs/driftless
 codex plugin add driftless@driftless</code></pre></div>
-      <div class="agent-panel" role="tabpanel" id="agent-other" aria-labelledby="a-other" hidden><pre><code>gh repo create my-docs --template MitchStares/driftless --clone
+      <div class="agent-panel" role="tabpanel" id="agent-other" aria-labelledby="a-other" hidden><pre><code>gh repo create my-docs --template driftlessdocs/driftless --clone
 # Your agent reads AGENTS.md and the skills in plugin/skills.</code></pre></div>
       <p class="or">or</p>
       <button type="button" class="copy" data-copy={prompt}>

@@ -2,7 +2,7 @@
 
 The source of [driftlessdocs.com](https://driftlessdocs.com): the Driftless website and guide.
 
-This repo was created from the [Driftless template](https://github.com/MitchStares/driftless), the same way you create a docs repo for your own product. To use Driftless, start from the template, not from this repo.
+This repo was created from the [Driftless template](https://github.com/driftlessdocs/driftless), the same way you create a docs repo for your own product. To use Driftless, start from the template, not from this repo.
 
 ## Run it
 
@@ -21,7 +21,7 @@ npm run dev      # http://127.0.0.1:4322
 | `docs/source-map.json` | The framework files behind each page |
 | `examples/open-webui/` | The Open WebUI example site, a second Driftless site in this repo. Run it with `npm run example:dev`. |
 
-The product that these docs describe is the framework repo, `MitchStares/driftless`. Keep a checkout of it beside this one (`../driftless`). The drift checks compare each page with the framework code. While the framework repo is private, the drift workflow needs a `PRODUCT_REPO_TOKEN` secret.
+The product that these docs describe is the framework repo, `driftlessdocs/driftless`. Keep a checkout of it beside this one (`../driftless`). The drift checks compare each page with the framework code. The framework repo is public, so the drift workflow needs no token.
 
 ## Deploy
 

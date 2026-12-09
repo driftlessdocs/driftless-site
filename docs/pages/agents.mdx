@@ -7,7 +7,7 @@ This page is for a coding agent that a user asked to set up Driftless. Follow th
 
 | Item | Value |
 |---|---|
-| Framework repo | `MitchStares/driftless` on GitHub |
+| Framework repo | `driftlessdocs/driftless` on GitHub |
 | Package | `driftless-docs`, installed from the repo's release tags |
 | Licence | MIT |
 | Needs | Node.js 24 or later, git |
@@ -29,13 +29,13 @@ The same command creates both layouts. It finds the layout from git.
 
 ```bash
 # In-app: run in the app repo
-npx github:MitchStares/driftless init docs-site
+npx github:driftlessdocs/driftless init docs-site
 cd docs-site && npm install
 ```
 
 ```bash
 # Separate: run beside the app repo
-npx github:MitchStares/driftless init ../my-app-docs
+npx github:driftlessdocs/driftless init ../my-app-docs
 cd ../my-app-docs && git init && npm install
 ```
 
@@ -47,8 +47,8 @@ The site folder holds only content. The framework is in `node_modules/driftless-
 
 | Agent | Command |
 |---|---|
-| Claude Code | `/plugin marketplace add MitchStares/driftless`, then `/plugin install driftless@driftless` |
-| Codex | `codex plugin marketplace add MitchStares/driftless`, then `codex plugin add driftless@driftless` |
+| Claude Code | `/plugin marketplace add driftlessdocs/driftless`, then `/plugin install driftless@driftless` |
+| Codex | `codex plugin marketplace add driftlessdocs/driftless`, then `codex plugin add driftless@driftless` |
 | Other agents | Read `AGENTS.md`. It names the skill file for each task. |
 
 ## 4. Find the user's product

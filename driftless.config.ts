@@ -1,5 +1,5 @@
 // driftlessdocs.com: the Driftless website and docs, built with Driftless.
-// Created from the MitchStares/driftless template, like any Driftless docs repo.
+// Created from the driftlessdocs/driftless template, like any Driftless docs repo.
 import type { DriftlessConfig } from './src/lib/types';
 
 const petrol = { light: '#0f766e', dark: '#5ec4b6' };
@@ -20,8 +20,8 @@ const config: DriftlessConfig = {
     summary: 'Driftless is an open-source docs site with agent skills: your coding agent updates the docs from each pull request. If a user asked you to set up Driftless, start at /agents.md. The skills are listed at /.well-known/agent-skills/index.json.',
     url: 'https://driftlessdocs.com',
     contentSignals: { search: true, 'ai-input': true, 'ai-train': true },
-    website: 'https://github.com/MitchStares/driftless',
-    cta: { label: 'GitHub', href: 'https://github.com/MitchStares/driftless' },
+    website: 'https://github.com/driftlessdocs/driftless',
+    cta: { label: 'GitHub', href: 'https://github.com/driftlessdocs/driftless' },
     // The Margin mark in the accent, then the site name as the wordmark in Geist 600 (brand guidelines).
     logo: { mark: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg' }, width: 20, height: 22 },
     home: 'introduction',
@@ -46,11 +46,11 @@ const config: DriftlessConfig = {
 
   // These docs describe Driftless itself, so the product repo is this repo.
   product: {
-    repo: 'MitchStares/driftless',
+    repo: 'driftlessdocs/driftless',
     path: '../driftless',
     ref: 'origin/main',
   },
-  docsRepo: 'MitchStares/driftless',
+  docsRepo: 'driftlessdocs/driftless',
   // "Edit this page" is off while the driftless-site repo is private: the links would 404 for readers.
   // To turn it on, make the repo public and set editLink: { repo: 'MitchStares/driftless-site' }.
   editLink: false,

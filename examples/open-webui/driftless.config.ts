@@ -28,7 +28,7 @@ const config: DriftlessConfig = {
     path: '../open-webui',
     ref: 'v0.13.5',
   },
-  docsRepo: 'MitchStares/driftless',
+  docsRepo: 'driftlessdocs/driftless',
   // "Edit this page" is off while the driftless-site repo is private: the links would 404 for readers.
   // To turn it on, make the repo public and set editLink: { repo: 'MitchStares/driftless-site' }.
   editLink: false,
