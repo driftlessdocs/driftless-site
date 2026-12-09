@@ -66,7 +66,6 @@ const prompt = 'Set up Driftless for this repo. Follow https://driftlessdocs.com
 
     <section class="wrap feature" aria-labelledby="feature-title">
       <div class="feature-head">
-        <p class="l-eyebrow">One feature, documented</p>
         <h2 id="feature-title">Ship a feature. Your agent writes the docs.</h2>
         <p><span class="long">Each docs page lists the code it describes. Add sign-in with Google, and your agent writes the new section, recaptures the screenshot and updates the diagram. You review it like any pull request.</span><span class="short">Add sign-in with Google. Your agent writes the new section and updates the screenshot and diagram.</span></p>
       </div>
@@ -187,7 +186,7 @@ codex plugin add driftless@driftless</code></pre></div>
         <div class="row-copy">
           <p class="l-eyebrow">Screenshots and clips</p>
           <h2>Product images you never retake by hand</h2>
-          <p>A script captures each screenshot and clip from seeded demo data, in light and dark. Clips can zoom in on each click and keystroke. After a UI change, run it again. The docs pull request lists the images to recapture.</p>
+          <p>The capture skill takes screenshots and clips from demo data, in light and dark. Clips can zoom in on each click and keystroke. After a UI change, your agent captures them again.</p>
           <a class="more" href="/screenshots">Capture images <span aria-hidden="true">→</span></a>
         </div>
         <figure class="art art-media">
@@ -472,8 +471,9 @@ codex plugin add driftless@driftless</code></pre></div>
   @media (max-width: 640px) {
     .hero { padding-top: 56px; }
     .announce { font-size: 12.5px; white-space: nowrap; max-width: 100%; }
-    .l-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 16px; scrollbar-width: none; }
-    .l-tab { flex: none; }
+    /* Phones show the docs site only. The drift check, diagram and clips have their own sections further down. */
+    .l-tabs, #panel-drift, #panel-diagrams, #panel-clips { display: none; }
+    #panel-site[hidden] { display: block !important; }
       .product { margin-top: 40px; }
     .panel-pad { padding: 20px; }
     .agent { min-width: 0; }
@@ -493,9 +493,6 @@ codex plugin add driftless@driftless</code></pre></div>
     .actions { width: 100%; }
     .hero .actions .btn { flex: 1; justify-content: center; min-height: 46px; padding: 0 16px; font-size: 15px; }
     .product { margin-top: 28px; padding-bottom: 56px; }
-    .window { margin-right: -20px; border-right: 0; border-radius: 14px 0 0 14px; }
-    #panel-site, #panel-clips { overflow: hidden; }
-    #panel-site img, #panel-clips video { width: 175%; max-width: none; }
     h2 { font-size: 27px; line-height: 1.15; }
     .feature, .setup, .how, .examples { padding-block: 0 64px; }
     .feature { gap: 24px; }
@@ -515,7 +512,6 @@ codex plugin add driftless@driftless</code></pre></div>
     .system { padding-block: 64px; }
     h2 br { display: none; }
     /* Visuals: contained, height-capped cards that crop to what matters. */
-    #panel-site, #panel-clips { max-height: 248px; }
     .panel-pad { padding: 14px; gap: 12px; }
     .panel-diagram { max-height: 260px; overflow: hidden; }
     .fd { gap: 12px; }
@@ -530,7 +526,6 @@ codex plugin add driftless@driftless</code></pre></div>
     .fd-foot > span:first-child { display: none; }
     .fd-foot { justify-content: flex-start; padding: 10px 16px; }
     .row-copy { gap: 10px; }
-    .row-copy p:not(.l-eyebrow) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .art { padding: 14px; border-radius: 16px; max-height: 210px; overflow: hidden; }
     .art-media { padding: 0; }
     .art-media video { max-height: 190px; object-fit: cover; object-position: center 45%; }
